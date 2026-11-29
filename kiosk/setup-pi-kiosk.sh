@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Turn a Raspberry Pi 5 + Touch Display 2 (Raspberry Pi OS desktop, 64-bit)
+# Turn a Raspberry Pi 4 or 5 + Touch Display 2 (Raspberry Pi OS desktop, 64-bit)
 # into a full-screen Home Assistant kiosk.
 #
 # Usage (run as your normal user, not root):

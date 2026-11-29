@@ -42,6 +42,17 @@ Nothing you do now is wasted.
 - **Pi 4 with 2 GB:** works for lights, Nest, Cozi and Arlo. Music Assistant
   may be sluggish.
 - **Pi 3 or older:** works for basics only, so expect it to be slow.
+- **Your Pi: Pi 4 Model B Rev 1.1, 4 GB.** Good for the temporary server
+  and for the kitchen display later. Rev 1.1 notes:
+  - Use the **official Raspberry Pi 4 power supply** (5.1 V, 3 A). Early
+    Pi 4 boards won't power up from some "smart" USB-C laptop chargers and
+    cables.
+  - Use a case with a **heatsink or fan**. These boards run warm, and the
+    Pi runs 24/7 as a server.
+  - To boot from a **USB SSD**, first update the bootloader: Raspberry Pi
+    Imager → *Misc utility images → Bootloader → USB Boot*, boot once from
+    that card, then flash Home Assistant to the SSD. Using a microSD card
+    skips this.
 - **Storage:** a good-quality microSD card (A2 rated, 32 GB+) is fine for a
   few months. A USB SSD is better if you have one.
 - **Network:** plug the Pi into the router with an **Ethernet cable** if you

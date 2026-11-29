@@ -113,8 +113,8 @@ Minimum recommended kit (≈ $300–450 total):
   Green. A Raspberry Pi 5 (8 GB) with an NVMe SSD also works but has less
   headroom for local voice.
 - **Display:** one of
-  - **Option B (recommended with a Bluetooth speaker):** Raspberry Pi 5 (4 GB)
-    + Raspberry Pi Touch Display 2 + case/stand, running Chromium in kiosk mode
+  - **Option B (recommended with a Bluetooth speaker):** your existing
+    **Raspberry Pi 4 (4 GB)** (a Pi 5 also works) + Raspberry Pi Touch Display 2 + case/stand, running Chromium in kiosk mode
     (script in [`kiosk/setup-pi-kiosk.sh`](kiosk/setup-pi-kiosk.sh)). The Pi's
     built-in Bluetooth connects to the kitchen speaker and shows up in Music
     Assistant as a speaker called "Kitchen", so music, announcements and the
