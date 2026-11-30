@@ -44,6 +44,10 @@ graphics runs Jellyfin/Plex/Immich in Docker, next to your files.
 
 ### Option 2: one stronger mini PC running both (the best single box)
 
+**You already have this:** the Dell OptiPlex 5050 running Proxmox, set up in
+[`dell-optiplex-server.md`](dell-optiplex-server.md). Add 16 GB RAM and a
+large hard drive for media files.
+
 Buy a slightly stronger mini PC than the main guide suggests (Intel N150 or
 N305, **16–32 GB RAM, 1 TB SSD**) and install **Proxmox** (free) on it.
 Proxmox lets one machine run several separate systems side by side:

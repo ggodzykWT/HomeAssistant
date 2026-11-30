@@ -109,7 +109,11 @@ leave the Echo Show running in parallel until the end.
 
 Minimum recommended kit (≈ $300–450 total):
 
-- **Server:** Intel N100 mini PC (16 GB RAM, 256 GB+ SSD) *or* Home Assistant
+- **Server:** your **Dell OptiPlex 5050** running Proxmox with Home
+  Assistant OS in a virtual machine; see
+  [`docs/dell-optiplex-server.md`](docs/dell-optiplex-server.md). It can host
+  the future media server too. Without it: an Intel N100 mini PC (16 GB RAM,
+  256 GB+ SSD) *or* Home Assistant
   Green. A Raspberry Pi 5 (8 GB) with an NVMe SSD also works but has less
   headroom for local voice.
 - **Display:** one of
@@ -453,6 +457,7 @@ docs/media-server.md               ← Phase 13: optional Jellyfin/Plex/Immich
 docs/coax-moca.md                  ← wired networking over existing coax
 docs/phone-jacks.md                ← wired networking over old phone jacks
 docs/start-with-pi.md              ← start on the Pi now, move to the server later
+docs/dell-optiplex-server.md       ← server: Proxmox + HA OS on the OptiPlex 5050
 config/packages/family_hub.yaml    ← automations, scripts, helpers (edit IDs)
 config/dashboards/family-hub.yaml  ← kitchen display dashboard (edit IDs)
 kiosk/setup-pi-kiosk.sh            ← Raspberry Pi kiosk setup (Option B)

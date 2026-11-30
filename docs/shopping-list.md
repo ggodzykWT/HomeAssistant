@@ -6,7 +6,8 @@ Prices are approximate (USD, late 2026) and change often — use them for budget
 
 | Option | ~Price | Notes |
 |---|---|---|
-| Intel N100 / N150 mini PC, 16 GB RAM, 256–512 GB SSD | $150–220 | **Recommended.** Fast enough for fully local voice (Whisper + Piper) and Music Assistant. |
+| **Your Dell OptiPlex 5050** + 16 GB RAM / SSD upgrade if needed | $0–75 | **Use this.** Runs Proxmox with Home Assistant OS, with room for a media server. See [`dell-optiplex-server.md`](dell-optiplex-server.md). |
+| Intel N100 / N150 mini PC, 16 GB RAM, 256–512 GB SSD | $150–220 | Alternative if you didn't have the OptiPlex. Fast enough for fully local voice (Whisper + Piper) and Music Assistant. |
 | Home Assistant Green | $99–129 | Plug-and-play, but too slow for local speech-to-text — pair with Home Assistant Cloud for voice. |
 | Raspberry Pi 5 (8 GB) + NVMe HAT + SSD + official PSU + case | $150–180 | Works well; avoid running from an SD card long term. |
 
@@ -71,5 +72,6 @@ See [`phone-jacks.md`](phone-jacks.md) to check the wire first.
 ## Typical builds
 
 - **Budget (~$300):** HA Green + Android tablet + Voice PE + HA Cloud.
-- **Recommended (~$330):** N100 mini PC + Touch Display 2 for your Pi 4 + Voice PE + your Bluetooth speaker.
+- **Your build (~$150–230):** your OptiPlex 5050 (+ RAM/SSD if needed) + Touch Display 2 for your Pi 4 + Voice PE + your Bluetooth speaker.
+- **Recommended without the OptiPlex (~$330):** N100 mini PC + Touch Display 2 for your Pi 4 + Voice PE + your Bluetooth speaker.
 - **Fully local (~$380):** Recommended build + ZBT-2, gradually swap cloud bulbs/plugs for Zigbee/Matter.

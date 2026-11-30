@@ -123,8 +123,9 @@ Two temporary adjustments while the Pi is the server:
    it the backup can't be restored. Store it in a password manager.
 3. **Shut down the Pi** (Settings → System → ⋮ → Shut down) so two Home
    Assistants never run at once.
-4. **Install Home Assistant OS on the mini PC** (Phase 2, steps 1–2 of the
-   main guide).
+4. **Install Home Assistant OS on the server.** For the Dell OptiPlex, follow
+   Steps 1–3 of [`dell-optiplex-server.md`](dell-optiplex-server.md). For a
+   mini PC, follow Phase 2, steps 1–2 of the main guide.
 5. At the welcome screen choose **Upload backup** (restore), pick the file,
    and enter the encryption key. Wait 10–30 minutes.
 6. **Router:** move the fixed-IP (DHCP reservation) from the Pi to the mini
