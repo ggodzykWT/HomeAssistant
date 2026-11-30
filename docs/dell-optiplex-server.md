@@ -64,8 +64,11 @@ You'll need a USB stick (8 GB+), plus a monitor and keyboard for the OptiPlex
 **during this step only**. After that you manage it from a browser on the
 iPad or Mac.
 
-1. On the Mac, download the **Proxmox VE ISO installer** (latest version)
-   from <https://www.proxmox.com/en/downloads>.
+1. On the Mac, download the **Proxmox VE 9.x ISO installer** (9.3 as of
+   late November 2026; take the newest 9.x listed) from
+   <https://www.proxmox.com/en/downloads>. Pick the regular (x86-64) ISO,
+   not the Arm64 build. Don't use version 8, which no longer gets security
+   updates.
 2. Write it to the USB stick with **balenaEtcher** (<https://etcher.balena.io>)
    or with Raspberry Pi Imager (**Choose OS → Use custom** → the ISO file).
 3. Plug the stick into the OptiPlex, power on and press **F12**, then choose
@@ -87,6 +90,11 @@ iPad or Mac.
    password from step 4. Choose realm **Linux PAM**.
 8. You'll see a "No valid subscription" message. Click **OK**. Proxmox is
    free; the subscription is optional paid support.
+9. **Switch to the free update channel**, or updates will fail: node (`pve`)
+   → **Updates → Repositories**. Select each line containing
+   **enterprise** and click **Disable**. Then click **Add**, choose
+   **No-Subscription**, and click **Add**. Finally go to **Updates →
+   Refresh**, then **Upgrade**.
 
 ## Step 3: Create the Home Assistant virtual machine (20 minutes)
 
