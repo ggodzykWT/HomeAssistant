@@ -61,9 +61,13 @@ the main guide works the same inside the virtual machine.
    - **Secure Boot:** **Disabled** (keeps installation simple).
    - **Boot mode:** **UEFI**.
    - Apply and exit.
-6. Connect it to the router with **Ethernet** (or a converted phone jack or
-   MoCA adapter; see [`phone-jacks.md`](phone-jacks.md) and
-   [`coax-moca.md`](coax-moca.md)).
+6. Connect it with **Ethernet** (or a converted phone jack or MoCA adapter;
+   see [`phone-jacks.md`](phone-jacks.md) and [`coax-moca.md`](coax-moca.md))
+   to the **same network as your phones and smart devices**.
+   - **Our home:** the internet provider's box is `192.168.12.x`, and the
+     **TP-Link Deco** mesh behind it is `192.168.68.x` (`255.255.252.0`,
+     i.e. `/22`). All devices are on the Deco network, so plug the server
+     into a **Deco** Ethernet port, not the provider's box.
 
 ## Step 2: Install Proxmox (30 minutes)
 
@@ -102,10 +106,15 @@ iPad or Mac.
    - **Country, time zone, keyboard:** yours.
    - **Password and email:** pick a strong password and save it in a
      password manager. The email is for system alerts.
-   - **Network:** the installer suggests an IP address. Write down that
-     IP address. Hostname: something like `pve.home.arpa`.
+   - **Network:** the installer pre-fills values from the network it's
+     plugged into. Check they match your home network. **Our home:** IP
+     `192.168.68.10/22`, Gateway `192.168.68.1`, DNS `192.168.68.1`.
+     These can be typed in even when installing somewhere else; the
+     installer doesn't need the network. Hostname: `pve.home.arpa`.
+   - Reserve the IP afterwards: Deco app → **More → Advanced → Address
+     Reservation** → the Dell (**pve**) → `192.168.68.10`.
 5. When it finishes, remove the USB stick and let it reboot. The screen
-   shows an address like `https://192.168.1.20:8006`. After this you can
+   shows an address like `https://192.168.68.10:8006`. After this you can
    unplug the monitor and keyboard.
 6. **In your router:** give that IP a **DHCP reservation** so it never
    changes.
