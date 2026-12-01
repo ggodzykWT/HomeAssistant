@@ -100,14 +100,14 @@ in a **USB card reader**. A Pi can't overwrite the card it's running from.
 
 Then:
 
-2. Put the new card in the Pi, connect Ethernet, power it on, and wait
+1. Put the new card in the Pi, connect Ethernet, power it on, and wait
    **10–20 minutes** for the first start. "Preparing Home Assistant" shows
    until it's ready.
-3. On a phone, iPad or computer **on the home Wi-Fi**, open `http://homeassistant.local:8123`. If that
+2. On a phone, iPad or computer **on the home Wi-Fi**, open `http://homeassistant.local:8123`. If that
    doesn't load, use the Pi's IP address from your router's device list.
-4. Choose **Create my smart home**. Do *not* choose "restore" (that's for
+3. Choose **Create my smart home**. Do *not* choose "restore" (that's for
    later, on the server).
-5. Continue with **Phase 2** of the main guide: owner account, HACS,
+4. Continue with **Phase 2** of the main guide: owner account, HACS,
    people, Companion apps.
 
 > The Pi's touchscreen will only show a text screen while it runs Home
