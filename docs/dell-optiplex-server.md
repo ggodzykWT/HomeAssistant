@@ -86,6 +86,17 @@ iPad or Mac.
    **Eject**.
 3. Plug the stick into the OptiPlex, power on and press **F12**, then choose
    the USB stick (UEFI).
+
+   **F12 shows only "Windows Boot Manager"?** In the BIOS (F2):
+   - **System Configuration → USB Configuration → Enable Boot Support**: on;
+   - **POST Behavior → Fastboot → Thorough** (Minimal skips USB detection);
+   - **Secure Boot → Disabled**, and **Boot List Option → UEFI**;
+   - Apply and Exit. Have the stick plugged in **before** power-on, and
+     prefer a **rear black USB 2.0 port**.
+   - Still missing? **General → Boot Sequence → Add Boot Option**: browse
+     the USB stick to `EFI\BOOT\BOOTX64.EFI`. If there's no EFI folder,
+     the stick wasn't written properly. Rewrite it with balenaEtcher. A very
+     old BIOS can also cause this; update it (Step 1).
 4. Choose **Install Proxmox VE (Graphical)**:
    - **Target disk:** the SSD. The installer erases it.
    - **Country, time zone, keyboard:** yours.
