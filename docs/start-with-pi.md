@@ -38,6 +38,21 @@ Nothing you do now is wasted.
 
 ## Step 1: Check your Pi (5 minutes)
 
+**How to tell which Pi you have:**
+
+- **On the board:** the model is printed near the row of pins. If it isn't,
+  the ports tell you: a power button and a "PCIe" connector means a **Pi 5**;
+  two micro-HDMI ports and USB-C power means a **Pi 4**; one full-size HDMI
+  port and micro-USB power means a **Pi 3** or older.
+- **From Raspberry Pi OS** (Terminal, also works over VNC):
+  - `cat /proc/device-tree/model` shows the model;
+  - `free -h` shows the memory. A total of ~3.7 GB means a 4 GB Pi;
+  - `cat /etc/os-release` shows the OS version. "Raspbian" means 32-bit;
+    "11 (bullseye)" is old. That doesn't matter for installing Home
+    Assistant, which replaces it.
+- **From Home Assistant:** Settings → System → Repairs → ⋮ → System
+  information → **Board**.
+
 - **Raspberry Pi 5 or Pi 4 with at least 4 GB RAM:** good.
 - **Pi 4 with 2 GB:** works for lights, Nest, Cozi and Arlo. Music Assistant
   may be sluggish.
@@ -60,22 +75,44 @@ Nothing you do now is wasted.
 
 ## Step 2: Install Home Assistant OS on the Pi (30–60 minutes)
 
-1. On a computer, install **Raspberry Pi Imager**
-   (<https://www.raspberrypi.com/software/>).
-2. **Choose device** → your Pi model. **Choose OS** → *Other specific-purpose
-   OS* → *Home assistants and home automation* → **Home Assistant**.
-   **Choose storage** → the SD card (or USB SSD). Write it.
-3. Put the card in the Pi, connect Ethernet, power it on, and wait about 5
-   minutes.
-4. On a phone or computer, open `http://homeassistant.local:8123`. If that
+Use a **new microSD card** and keep the old one as a backup. The easiest
+way is from a **Mac or PC with a USB card reader**. No monitor is needed for
+the Pi, which is useful if you normally reach it through VNC.
+
+1. On the Mac or PC, install **Raspberry Pi Imager**
+   (<https://www.raspberrypi.com/software/>). On a Mac, drag it into
+   Applications.
+2. Plug in the card reader with the new card. If the Mac says the disk is
+   unreadable, click **Ignore**.
+3. **Choose device** → **Raspberry Pi 4**. **Choose OS** → *Other
+   specific-purpose OS* → *Home assistants and home automation* → **Home
+   Assistant** (the Raspberry Pi 4 image). **Choose storage** → the card.
+   Check the size so you don't pick another drive.
+4. If asked about **OS customisation**, choose **No**. Confirm the erase,
+   enter the Mac password if asked, and wait for **"Write Successful"**.
+   Afterwards "disk not readable" from macOS is normal; click **Ignore** or
+   **Eject**.
+5. Shut down the Pi, take out the old card, and label it as a backup.
+
+*No Mac/PC?* From Raspberry Pi OS (even over VNC), install Imager with
+`sudo apt update && sudo apt install -y rpi-imager` and write to the new card
+in a **USB card reader**. A Pi can't overwrite the card it's running from.
+
+Then:
+
+2. Put the new card in the Pi, connect Ethernet, power it on, and wait
+   **10–20 minutes** for the first start. "Preparing Home Assistant" shows
+   until it's ready.
+3. On a phone, iPad or computer **on the home Wi-Fi**, open `http://homeassistant.local:8123`. If that
    doesn't load, use the Pi's IP address from your router's device list.
-5. Choose **Create my smart home**. Do *not* choose "restore" (that's for
+4. Choose **Create my smart home**. Do *not* choose "restore" (that's for
    later, on the server).
-6. Continue with **Phase 2** of the main guide: owner account, HACS,
+5. Continue with **Phase 2** of the main guide: owner account, HACS,
    people, Companion apps.
 
 > The Pi's touchscreen will only show a text screen while it runs Home
-> Assistant OS. That's normal.
+> Assistant OS, and **VNC no longer works**. That's normal. Manage it from
+> Safari or the Home Assistant app.
 
 ## Step 3: Set up the integrations (an evening or two)
 

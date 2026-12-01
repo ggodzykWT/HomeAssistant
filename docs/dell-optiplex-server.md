@@ -14,6 +14,13 @@ on the same box.
 | Home Assistant OS directly on the PC | Simplest: the whole PC becomes Home Assistant, exactly like the Pi. | OK if you never want anything else on this box. A media server would then need its own hardware. |
 | Ubuntu/Debian + Docker | Home Assistant as a container. | ❌ No add-on store (Music Assistant, voice add-ons), more manual upkeep. |
 
+**Other free options compared:** TrueNAS Community Edition (best if the box
+becomes mainly a file/NAS server with several drives; its VM support for
+Home Assistant OS is less polished), XCP-ng (business-oriented, more complex),
+Ubuntu + Cockpit/KVM (everything by hand), CasaOS/ZimaOS (easy media apps,
+weak for Home Assistant OS). Unraid is very friendly but paid. For Home
+Assistant plus a media server, Proxmox is the best free choice.
+
 The rest of this guide sets up **Proxmox + Home Assistant OS**. Everything in
 the main guide works the same inside the virtual machine.
 
@@ -69,8 +76,14 @@ iPad or Mac.
    <https://www.proxmox.com/en/downloads>. Pick the regular (x86-64) ISO,
    not the Arm64 build. Don't use version 8, which no longer gets security
    updates.
-2. Write it to the USB stick with **balenaEtcher** (<https://etcher.balena.io>)
-   or with Raspberry Pi Imager (**Choose OS → Use custom** → the ISO file).
+2. **Write** the ISO to the USB stick. Copying the `.iso` file onto the
+   stick won't boot. Save the download to the Mac first, then use
+   **balenaEtcher** (<https://etcher.balena.io>: *Flash from file* → the ISO
+   → *Select target* → the USB stick → *Flash!*) or Raspberry Pi Imager
+   (**Choose OS → Use custom** → the ISO → the USB stick; answer **No** to OS
+   customisation). Check the target's size before writing, since it gets
+   erased. Afterwards "disk not readable" from macOS is normal; click
+   **Eject**.
 3. Plug the stick into the OptiPlex, power on and press **F12**, then choose
    the USB stick (UEFI).
 4. Choose **Install Proxmox VE (Graphical)**:
