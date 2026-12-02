@@ -111,8 +111,12 @@ iPad or Mac.
      `192.168.68.10/22`, Gateway `192.168.68.1`, DNS `192.168.68.1`.
      These can be typed in even when installing somewhere else; the
      installer doesn't need the network. Hostname: `pve.home.arpa`.
-   - Reserve the IP afterwards: Deco app → **More → Advanced → Address
-     Reservation** → the Dell (**pve**) → `192.168.68.10`.
+   - **Our addresses:** the Deco hands out `192.168.68.50`–`192.168.71.250`
+     automatically. Proxmox uses the fixed address **`192.168.68.10`**, which
+     is outside that range, so it can't conflict and needs no reservation.
+     Keep any other fixed addresses below `.50`. The **Home Assistant VM**
+     gets **`192.168.68.104`** from the Deco. Reserve that one in the Deco
+     app (**More → Advanced → Address Reservation**).
 5. When it finishes, remove the USB stick and let it reboot. The screen
    shows an address like `https://192.168.68.10:8006`. After this you can
    unplug the monitor and keyboard.
