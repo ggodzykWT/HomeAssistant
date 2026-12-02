@@ -218,7 +218,8 @@ API. HA's setup wizard walks you through it; the outline is:
 6. You now have a `climate.` entity (e.g. `climate.hallway`) plus temperature
    and humidity sensors.
 
-Full guide: <https://www.home-assistant.io/integrations/nest/>
+Detailed walkthrough: [`docs/nest-setup.md`](docs/nest-setup.md). Official guide:
+<https://www.home-assistant.io/integrations/nest/>
 
 ### Phase 5 — Cozi calendar and lists (30 minutes)
 
@@ -458,6 +459,7 @@ docs/coax-moca.md                  ← wired networking over existing coax
 docs/phone-jacks.md                ← wired networking over old phone jacks
 docs/start-with-pi.md              ← start on the Pi now, move to the server later
 docs/dell-optiplex-server.md       ← server: Proxmox + HA OS on the OptiPlex 5050
+docs/nest-setup.md                 ← Phase 4 Nest walkthrough
 config/packages/family_hub.yaml    ← automations, scripts, helpers (edit IDs)
 config/dashboards/family-hub.yaml  ← kitchen display dashboard (edit IDs)
 kiosk/setup-pi-kiosk.sh            ← Raspberry Pi kiosk setup (Option B)
