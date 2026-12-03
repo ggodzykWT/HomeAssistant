@@ -55,16 +55,31 @@ views:
             startingDay: today
             compact: true
             hideWeekend: false
+            showLegend: true
+            combineSimilarEvents: true # shared events show once, with each person's color
+            # One Cozi feed per person, each with its own color. The whole-family
+            # feed (calendar.cozi_family) is left off here to avoid duplicates;
+            # it's used for voice and announcements instead.
+            # Check entity IDs under Settings -> Entities (search "calendar").
             calendars:
-              - entity: calendar.cozi_family
-                name: Family
-                color: "#3b82f6"
-              # One feed per family member gives each person a color:
-              # - entity: calendar.cozi_mom
-              #   color: "#ec4899"
-              # - entity: calendar.cozi_dad
-              #   color: "#22c55e"
-
+              - entity: calendar.dad_s_calendar
+                name: Dad
+                color: "#2563eb" # blue
+              - entity: calendar.mom_s_calendar
+                name: Mom
+                color: "#db2777" # pink
+              - entity: calendar.xander_s_calendar
+                name: Xander
+                color: "#16a34a" # green
+              - entity: calendar.lucas_s_calendar
+                name: Lucas
+                color: "#ea580c" # orange
+              - entity: calendar.camille_s_calendar
+                name: Camille
+                color: "#9333ea" # purple
+              - entity: calendar.ace_s_calendar
+                name: Ace
+                color: "#0891b2" # teal
       # Column 3: music, quick controls, shopping list
       - type: grid
         cards:

@@ -8,7 +8,9 @@
 #   2. Copy this file to /config/packages/family_hub.yaml
 #   3. Search-and-replace the example entity IDs below with your own
 #      (Settings -> Entities). The ones to change are:
-#        calendar.cozi_family                          Cozi ICS feed (Remote Calendar)
+#        calendar.cozi_family                          Cozi whole-family feed (Remote
+#                                                      Calendar); per-person feeds are
+#                                                      only shown on the dashboard
 #        climate.hallway                               Nest thermostat
 #        media_player.kitchen                          Bluetooth speaker (via the Pi
 #                                                      display + Music Assistant)
