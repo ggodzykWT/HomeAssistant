@@ -9,7 +9,12 @@ menus often, so labels may differ slightly.
 - The thermostat is in the **Google Home app** under a **personal Google
   account (Gmail)**. Work or school Google Workspace accounts aren't allowed.
 - A card for Google's **one-time $5** Device Access fee.
-- Home Assistant open in a tab: `http://192.168.68.104:8123`.
+- Home Assistant open in a tab. **Ours runs on port 80**: `http://192.168.68.104`,
+  with no `:8123` (a setting carried over from the Pi). Use whatever address
+  is in your browser's address bar when Home Assistant is open.
+- In **the same browser** you'll use for setup, open <https://my.home-assistant.io>
+  and set your Home Assistant URL (for us `http://192.168.68.104`). It's saved
+  per browser, so setting it on the iPad doesn't help on the Mac.
 
 ## Part 1: Google Cloud project
 
@@ -67,8 +72,12 @@ At <https://console.nest.google.com/device-access>, same Gmail:
    choose **Advanced → Go to Home Assistant (unsafe)** (it's your own app).
    On the permissions page, select your home and the thermostat, then
    **Allow**.
-4. On **My Home Assistant**, set the address to `http://192.168.68.104:8123`
-   the first time, then **Open link**.
+4. You return to Home Assistant through **My Home Assistant** (see "Before you
+   start"). If you land on an error page instead, quickly replace everything
+   before `?code=` in the address bar with
+   `http://192.168.68.104/auth/external/callback` (add `:8123` only if your Home
+   Assistant uses it), keep the `?code=…` part, and press Enter. The code
+   expires in minutes.
 5. Enter the same full **Pub/Sub topic** name if asked. For the
    **subscription**, choose **create new**.
 6. Assign the thermostat to an area.
@@ -88,6 +97,11 @@ At <https://console.nest.google.com/device-access>, same Gmail:
 | "Invalid client" right after creating credentials | Wait 5 minutes and retry. |
 | No devices on the permissions page | Signed in with a different Google account than the one in Google Home. |
 | Disconnects after about 7 days | Consent screen still in Testing. Publish it, then **Reconfigure** the integration. |
+| "Access blocked: … has not completed the Google verification process" | Consent screen in Testing: **Publish app**, or add your Gmail under **Audience → Test users**. Test mode needs re-sign-in every 7 days. |
+| "To publish your app you must complete your configuration on the Branding page" | Fill in app name, support email, developer email; if still blocked add home page `https://www.home-assistant.io`, privacy `https://www.home-assistant.io/privacy/`, authorized domain `home-assistant.io`. |
+| "Page not found" (Netlify) at `my.home-assistant.io/...` after Allow | My Home Assistant has the wrong/no URL saved **in this browser**. Set it, or use the address-bar fix in Part 3 step 4. |
+| "Refused to connect" after Allow | Wrong port in the return address. Use the port your Home Assistant actually uses (ours: none, port 80), or Home Assistant was mid-restart; wait 3–5 min. |
+| "This is already being configured" | Restart Home Assistant (Settings → System → ⏻ → Restart) to clear the old attempt. |
 | "Must provide a Pub/Sub topic created in an associated Google Cloud project" | Create the topic in your own project (Part 1b). |
 | "Invalid format, use projects/{project}/topics/{topic}" | Paste the full topic name, not just the ID, with no spaces. |
 | Temperature updates are slow | Events not enabled in the Device Access project, or Pub/Sub subscription missing. Reconfigure. |
