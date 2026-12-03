@@ -123,6 +123,9 @@ EOF
 
 # Start user services at boot, even before the desktop finishes logging in.
 sudo loginctl enable-linger "$USER"
+# Log in to the desktop automatically. The audio system only uses Bluetooth for
+# a logged-in user session, so this is needed even with no screen attached.
+sudo raspi-config nonint do_boot_behaviour B4 || true
 systemctl --user daemon-reload
 systemctl --user enable --now bt-speaker-keepalive.service squeezelite-kitchen.service
 
@@ -130,3 +133,4 @@ echo
 echo "Done. In Music Assistant, make sure the Squeezelite provider is added;"
 echo "a player named \"$PLAYER_NAME\" should appear within a minute."
 echo "Check status with: systemctl --user status bt-speaker-keepalive squeezelite-kitchen"
+echo "Reboot once (sudo reboot) so the auto-login and audio settings take effect."
