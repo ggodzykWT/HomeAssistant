@@ -84,6 +84,12 @@ display without changing anything else.
 
 ## Step-by-step build
 
+> **Naming in Home Assistant 2026.12+:** *Add-ons* are now called **Apps**
+> (Settings → Apps), and community cards/integrations can be installed from
+> **Settings → Marketplace**. Where this guide says "Add-ons" read **Apps**, and
+> where it says "HACS" try **Marketplace** first. HACS still works if
+> something isn't listed there.
+
 Work through the phases in order. Each phase is usable on its own, so you can
 leave the Echo Show running in parallel until the end.
 
