@@ -257,9 +257,12 @@ all we need to show the calendar.
    - **Spotify** — fully supported (Premium required). Music Assistant can also
      expose each speaker as a **Spotify Connect** target, so the Spotify app on
      any phone can play to the kitchen.
-   - **Pandora** — check Music Assistant's current provider list; if it isn't
-     listed for your version, pair your phone straight to the Bluetooth speaker
-     for Pandora.
+   - **Pandora** — ✅ available as a Music Assistant provider in our version
+     (Settings → Providers → Add → Pandora, sign in with the Pandora account).
+     Stations appear in the library and play on any player, including the
+     kitchen Bluetooth speaker. To play Pandora on Echo devices meanwhile, use
+     the *Alexa Media Player* integration and `media_player.play_media` with
+     `media_content_type: custom` and `media_content_id: "play <station> on Pandora"`.
    - **Amazon Music** — ⚠️ *not supported*: Amazon offers no public API for
      third-party players. Options: (a) keep one Echo Dot around purely as a
      speaker and control it with the *Alexa Media Player* HACS integration,
