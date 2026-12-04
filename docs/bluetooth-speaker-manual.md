@@ -129,11 +129,80 @@ sudo raspi-config nonint do_boot_behaviour B4 && sudo loginctl enable-linger pi
 Music Assistant → ⚙ Settings → Providers → add **Squeezelite (Slimproto)** if
 missing. **Kitchen** appears under Players. Play a Pandora station on Kitchen.
 
+## 6. Auto-reconnect service (recommended)
+
+Reconnects the JBL whenever it's switched on and keeps it as the default
+output, checking every 20 seconds.
+
+```bash
+mkdir -p ~/.local/bin
+```
+
+```bash
+nano ~/.local/bin/bt-speaker-keepalive
+```
+
+Paste, then save (Ctrl+O, Enter, Ctrl+X):
+
+```bash
+#!/usr/bin/env bash
+# Keep the kitchen JBL connected and set as the default sound output.
+MAC="00:1D:DF:EE:2A:ED"
+SINK_PREFIX="bluez_output.${MAC//:/_}"
+while true; do
+  if ! bluetoothctl info "$MAC" 2>/dev/null | grep -q "Connected: yes"; then
+    bluetoothctl connect "$MAC" >/dev/null 2>&1
+  fi
+  SINK="$(pactl list short sinks 2>/dev/null | awk -v p="$SINK_PREFIX" '$2 ~ p {print $2; exit}')"
+  if [ -n "$SINK" ] && [ "$(pactl get-default-sink 2>/dev/null)" != "$SINK" ]; then
+    pactl set-default-sink "$SINK"
+  fi
+  sleep 20
+done
+```
+
+```bash
+chmod +x ~/.local/bin/bt-speaker-keepalive
+```
+
+```bash
+nano ~/.config/systemd/user/bt-speaker-keepalive.service
+```
+
+Paste, then save:
+
+```
+[Unit]
+Description=Keep the kitchen JBL speaker connected
+After=pipewire.service wireplumber.service
+
+[Service]
+ExecStart=%h/.local/bin/bt-speaker-keepalive
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
+```
+
+```bash
+systemctl --user daemon-reload
+```
+
+```bash
+systemctl --user enable --now bt-speaker-keepalive
+```
+
+Test: turn the JBL off and on; it reconnects within ~20–30 seconds. When a
+phone is using the speaker, reconnect attempts simply fail until the phone
+disconnects. For a new speaker, change `MAC=` and run
+`systemctl --user restart bt-speaker-keepalive`.
+
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
 | `Unit squeezelite-kitchen.service could not be found` | The service file wasn't created. Redo step 4 with `nano`, and use `systemctl --user` without `sudo`. |
-| Speaker silent after reboot | Turn the JBL off and on, or `bluetoothctl connect 00:1D:DF:EE:2A:ED`. |
+| Speaker silent after reboot | Turn the JBL off and on (the auto-reconnect service picks it up), or `bluetoothctl connect 00:1D:DF:EE:2A:ED`. Still silent: `systemctl --user restart squeezelite-kitchen`. |
 | Kitchen missing in Music Assistant | Squeezelite provider not added, or the service isn't running (check status). |
 | Plays from a phone instead | Disconnect the phone; the speaker plays from one device at a time. |
