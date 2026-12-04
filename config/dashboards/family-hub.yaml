@@ -87,7 +87,12 @@ views:
       - type: grid
         cards:
           - type: media-control
-            entity: media_player.kitchen # Music Assistant player
+            entity: media_player.kitchen # Music Assistant player (JBL via the Pi)
+          - type: tile
+            entity: media_player.kitchen
+            name: Kitchen volume
+            features:
+              - type: media-player-volume-slider
           - type: tile
             entity: light.kitchen
             features:
