@@ -46,6 +46,9 @@ input_boolean:
   hub_guest_mode:
     name: Guest mode (skip morning announcements)
     icon: mdi:account-multiple
+  hub_kitchen_paused_by_speaker:
+    name: Kitchen paused by speaker
+    icon: mdi:speaker-off
 
 script:
   # Reads today's Cozi events and returns a spoken summary.
@@ -179,6 +182,8 @@ automation:
   # Kitchen JBL dropped off Bluetooth -> pause the Kitchen player.
   # The Pi's bt-speaker-keepalive script calls these webhooks when the
   # speaker disconnects / reconnects (docs/bluetooth-speaker-manual.md).
+  # input_boolean.hub_kitchen_paused_by_speaker remembers that the speaker
+  # caused the pause, so resume only happens in that case (within 30 min).
   - id: hub_kitchen_speaker_disconnected
     alias: "Hub: kitchen speaker disconnected - pause music"
     mode: single
@@ -187,12 +192,18 @@ automation:
         webhook_id: kitchen-speaker-disconnected
         allowed_methods: [POST]
         local_only: true
+    conditions:
+      - condition: state
+        entity_id: media_player.kitchen
+        state: playing
     actions:
       - action: media_player.media_pause
         target:
           entity_id: media_player.kitchen
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.hub_kitchen_paused_by_speaker
 
-  # Optional: resume when the JBL comes back, only if it was paused.
   - id: hub_kitchen_speaker_reconnected
     alias: "Hub: kitchen speaker reconnected - resume music"
     mode: single
@@ -203,13 +214,20 @@ automation:
         local_only: true
     conditions:
       - condition: state
-        entity_id: media_player.kitchen
-        state: paused
+        entity_id: input_boolean.hub_kitchen_paused_by_speaker
+        state: "on"
+      - condition: template
+        value_template: >
+          {{ now() - states.input_boolean.hub_kitchen_paused_by_speaker.last_changed
+             < timedelta(minutes=30) }}
     actions:
-      - delay: "00:00:03"
+      - delay: "00:00:05" # let the Pi switch its output back to the JBL
       - action: media_player.media_play
         target:
           entity_id: media_player.kitchen
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.hub_kitchen_paused_by_speaker
 
   # Arlo doorbell: jump the display to the cameras view and announce it.
   - id: hub_doorbell
