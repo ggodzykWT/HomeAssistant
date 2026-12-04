@@ -470,6 +470,7 @@ docs/start-with-pi.md              ← start on the Pi now, move to the server l
 docs/dell-optiplex-server.md       ← server: Proxmox + HA OS on the OptiPlex 5050
 docs/nest-setup.md                 ← Phase 4 Nest walkthrough
 docs/bluetooth-speaker-manual.md   ← tested manual steps: JBL speaker → Kitchen player
+docs/arlo-setup.md                 ← Phase 7 Arlo (Aarlo) walkthrough
 config/packages/family_hub.yaml    ← automations, scripts, helpers (edit IDs)
 config/dashboards/family-hub.yaml  ← kitchen display dashboard (edit IDs)
 kiosk/setup-pi-kiosk.sh            ← Raspberry Pi kiosk setup (Option B)
