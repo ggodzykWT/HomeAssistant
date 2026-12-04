@@ -176,6 +176,41 @@ automation:
         response_variable: cal
       - set_conversation_response: "{{ cal.message }}"
 
+  # Kitchen JBL dropped off Bluetooth -> pause the Kitchen player.
+  # The Pi's bt-speaker-keepalive script calls these webhooks when the
+  # speaker disconnects / reconnects (docs/bluetooth-speaker-manual.md).
+  - id: hub_kitchen_speaker_disconnected
+    alias: "Hub: kitchen speaker disconnected - pause music"
+    mode: single
+    triggers:
+      - trigger: webhook
+        webhook_id: kitchen-speaker-disconnected
+        allowed_methods: [POST]
+        local_only: true
+    actions:
+      - action: media_player.media_pause
+        target:
+          entity_id: media_player.kitchen
+
+  # Optional: resume when the JBL comes back, only if it was paused.
+  - id: hub_kitchen_speaker_reconnected
+    alias: "Hub: kitchen speaker reconnected - resume music"
+    mode: single
+    triggers:
+      - trigger: webhook
+        webhook_id: kitchen-speaker-connected
+        allowed_methods: [POST]
+        local_only: true
+    conditions:
+      - condition: state
+        entity_id: media_player.kitchen
+        state: paused
+    actions:
+      - delay: "00:00:03"
+      - action: media_player.media_play
+        target:
+          entity_id: media_player.kitchen
+
   # Arlo doorbell: jump the display to the cameras view and announce it.
   - id: hub_doorbell
     alias: "Hub: doorbell pressed"

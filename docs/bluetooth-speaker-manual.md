@@ -131,8 +131,15 @@ missing. **Kitchen** appears under Players. Play a Pandora station on Kitchen.
 
 ## 6. Auto-reconnect service (recommended)
 
-Reconnects the JBL whenever it's switched on and keeps it as the default
-output, checking every 20 seconds.
+Reconnects the JBL whenever it's switched on, keeps it as the default
+output, and calls Home Assistant webhooks `kitchen-speaker-disconnected` /
+`kitchen-speaker-connected` when the connection changes (checked every 5
+seconds). Home Assistant automations then **pause** the Kitchen player when
+the speaker drops, and optionally resume it when it returns. See the
+`hub_kitchen_speaker_*` automations in
+[`../config/packages/family_hub.yaml`](../config/packages/family_hub.yaml).
+Our Home Assistant answers on port 80; if yours uses `:8123`, add it to
+`HA_WEBHOOK`.
 
 ```bash
 mkdir -p ~/.local/bin
@@ -146,18 +153,34 @@ Paste, then save (Ctrl+O, Enter, Ctrl+X):
 
 ```bash
 #!/usr/bin/env bash
-# Keep the kitchen JBL connected and set as the default sound output.
+# Keep the kitchen JBL connected, keep it as the default output, and tell
+# Home Assistant when it connects or disconnects.
 MAC="00:1D:DF:EE:2A:ED"
 SINK_PREFIX="bluez_output.${MAC//:/_}"
+HA_WEBHOOK="http://192.168.68.104/api/webhook"
+LAST=""
+TRIES=0
 while true; do
-  if ! bluetoothctl info "$MAC" 2>/dev/null | grep -q "Connected: yes"; then
-    bluetoothctl connect "$MAC" >/dev/null 2>&1
+  if bluetoothctl info "$MAC" 2>/dev/null | grep -q "Connected: yes"; then
+    STATE="connected"
+    TRIES=0
+  else
+    STATE="disconnected"
+    # Try to reconnect about every 20 seconds.
+    TRIES=$((TRIES + 1))
+    if [ $((TRIES % 4)) -eq 1 ]; then
+      bluetoothctl connect "$MAC" >/dev/null 2>&1
+    fi
   fi
+  if [ -n "$LAST" ] && [ "$STATE" != "$LAST" ]; then
+    curl -s -m 5 -X POST "$HA_WEBHOOK/kitchen-speaker-$STATE" >/dev/null
+  fi
+  LAST="$STATE"
   SINK="$(pactl list short sinks 2>/dev/null | awk -v p="$SINK_PREFIX" '$2 ~ p {print $2; exit}')"
   if [ -n "$SINK" ] && [ "$(pactl get-default-sink 2>/dev/null)" != "$SINK" ]; then
     pactl set-default-sink "$SINK"
   fi
-  sleep 20
+  sleep 5
 done
 ```
 
@@ -205,4 +228,5 @@ disconnects. For a new speaker, change `MAC=` and run
 | `Unit squeezelite-kitchen.service could not be found` | The service file wasn't created. Redo step 4 with `nano`, and use `systemctl --user` without `sudo`. |
 | Speaker silent after reboot | Turn the JBL off and on (the auto-reconnect service picks it up), or `bluetoothctl connect 00:1D:DF:EE:2A:ED`. Still silent: `systemctl --user restart squeezelite-kitchen`. |
 | Kitchen missing in Music Assistant | Squeezelite provider not added, or the service isn't running (check status). |
+| Music doesn't pause when the JBL turns off | Test: `curl -s -X POST http://192.168.68.104/api/webhook/kitchen-speaker-disconnected`. Pauses → check `journalctl --user -u bt-speaker-keepalive -n 20`; doesn't → check the automation's Traces in Home Assistant. |
 | Plays from a phone instead | Disconnect the phone; the speaker plays from one device at a time. |
