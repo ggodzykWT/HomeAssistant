@@ -410,8 +410,9 @@ entity IDs, and **Developer tools → YAML → Check configuration → Restart**
 
 ### Phase 12 — Remote access, hardening, and cut-over
 
-1. **Remote access:** Home Assistant Cloud (simplest) *or* Tailscale add-on.
-   Do **not** port-forward 8123 to the internet.
+1. **Remote access:** Home Assistant Cloud (simplest; what we use) *or*
+   Tailscale. Do **not** port-forward Home Assistant to the internet. Setup for
+   phones, iPad and a work Mac: [`docs/remote-access.md`](docs/remote-access.md).
 2. Enable **multi-factor auth** on admin accounts (profile → Security).
 3. Put IoT devices on a separate Wi-Fi/VLAN if your router supports it.
 4. Run the new hub alongside the Echo Show for **1–2 weeks**. Keep a note of
@@ -471,6 +472,7 @@ docs/dell-optiplex-server.md       ← server: Proxmox + HA OS on the OptiPlex 5
 docs/nest-setup.md                 ← Phase 4 Nest walkthrough
 docs/bluetooth-speaker-manual.md   ← tested manual steps: JBL speaker → Kitchen player
 docs/arlo-setup.md                 ← Phase 7 Arlo (Aarlo) walkthrough
+docs/remote-access.md              ← Phase 12 remote access (Home Assistant Cloud, work Mac)
 config/packages/family_hub.yaml    ← automations, scripts, helpers (edit IDs)
 config/dashboards/family-hub.yaml  ← kitchen display dashboard (edit IDs)
 kiosk/setup-pi-kiosk.sh            ← Raspberry Pi kiosk setup (Option B)
