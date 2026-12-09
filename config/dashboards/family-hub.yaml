@@ -186,14 +186,14 @@ views:
       - entity: calendar.mom_s_calendar
         name: Mom
         color: '#0d9488'
-      - entity: calendar.xander_s_calendar
-        name: Xander
+      - entity: calendar.child_1_s_calendar
+        name: Child 1
         color: '#2563eb'
-      - entity: calendar.lucas_s_calendar
-        name: Lucas
+      - entity: calendar.child_2_s_calendar
+        name: Child 2
         color: '#dc2626'
-      - entity: calendar.camille_s_calendar
-        name: Camille
+      - entity: calendar.child_3_s_calendar
+        name: Child 3
         color: '#9333ea'
       - entity: calendar.ace_s_calendar
         name: Ace
@@ -944,19 +944,19 @@ views:
     show_icon: true
     state_content: state
   - type: entity
-    entity: person.xander
+    entity: person.child_1
     show_name: true
     show_state: true
     show_icon: true
     state_content: state
   - type: entity
-    entity: person.lucas
+    entity: person.child_2
     show_name: true
     show_state: true
     show_icon: true
     state_content: state
   - type: entity
-    entity: person.camille
+    entity: person.child_3
     show_name: true
     show_state: true
     show_icon: true
@@ -988,14 +988,14 @@ views:
       - entity: calendar.mom_s_calendar
         name: Mom
         color: '#0d9488'
-      - entity: calendar.xander_s_calendar
-        name: Xander
+      - entity: calendar.child_1_s_calendar
+        name: Child 1
         color: '#2563eb'
-      - entity: calendar.lucas_s_calendar
-        name: Lucas
+      - entity: calendar.child_2_s_calendar
+        name: Child 2
         color: '#dc2626'
-      - entity: calendar.camille_s_calendar
-        name: Camille
+      - entity: calendar.child_3_s_calendar
+        name: Child 3
         color: '#9333ea'
       - entity: calendar.ace_s_calendar
         name: Ace

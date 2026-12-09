@@ -5,6 +5,11 @@ This page records the Family Hub as it is **actually built** (Home Assistant
 done in early December 2026. The phase guides in the README describe the plan;
 this page describes the result. The live exports are in `config/`.
 
+> **Names are anonymized in this repo.** The kids appear as *Child 1*, *Child 2*
+> and *Child 3*, and their entity IDs as `child_1`, `child_2`, `child_3` (e.g.
+> `person.child_1`, `calendar.child_1_s_calendar`). Before pasting an export
+> back into Home Assistant, search and replace these with the real entity IDs.
+
 ## Integrations in use
 
 | Area | Integration | Notes |
@@ -60,7 +65,7 @@ lights, Govee plugs (per outlet), Hubspace.
 | Automation | What it does |
 |---|---|
 | Refresh family calendars | `homeassistant.update_entity` on all 7 calendars every 15 min and at start |
-| Close garage when Xander leaves (school days) | Mon–Fri, away 2 min, garage not closed → close + notify Dad. Skips Cozi days off. |
+| Close garage when Child 1 leaves (school days) | Mon–Fri, away 2 min, garage not closed → close + notify Dad. Skips Cozi days off. |
 | Garage check 6:50 AM (school days) | Garage open at 6:50 → if Dad home, notify Dad; else close + notify. Skips Cozi days off. |
 | Kitchen timer finished – announce | Any Family Hub timer → TTS on the Kitchen speaker with the timer's name |
 | Family Hub alarm clock | At the set time / days → TTS on Kitchen + notify Dad; "Just once" turns itself off |
@@ -99,7 +104,7 @@ Apply changes with `systemctl --user daemon-reload && systemctl --user restart s
 
 ## Known issues / to do
 
-- **Lucas's phone is a Bark Phone.** Location only started reporting after the
+- **Child 2's phone is a Bark Phone.** Location only started reporting after the
   app's Location sensors were enabled. Keep "Use Home Assistant Cloud" on, and
   clear the internal URL if it gets stuck on the home address.
 - Govee **Smart LED Bulb** and **Bulb #10** are offline in the Govee app. The

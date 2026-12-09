@@ -48,20 +48,20 @@
   - action: homeassistant.update_entity
     target:
       entity_id:
-      - calendar.lucas_s_calendar
-      - calendar.camille_s_calendar
+      - calendar.child_2_s_calendar
+      - calendar.child_3_s_calendar
       - calendar.dad_s_calendar
       - calendar.mom_s_calendar
-      - calendar.xander_s_calendar
+      - calendar.child_1_s_calendar
       - calendar.ace_s_calendar
       - calendar.cozi_calendar
   mode: single
 - id: close_garage_when_dad_leaves
-  alias: Close garage when Xander leaves (school days)
-  description: 'Mon–Fri: when Xander has been away from Home for 2 minutes and the garage door is not closed, close it and notify Dad. Skips days when Cozi lists No school, a break, vacation, holiday, snow day or day off.'
+  alias: Close garage when Child 1 leaves (school days)
+  description: 'Mon–Fri: when Child 1 has been away from Home for 2 minutes and the garage door is not closed, close it and notify Dad. Skips days when Cozi lists No school, a break, vacation, holiday, snow day or day off.'
   triggers:
   - trigger: state
-    entity_id: person.xander
+    entity_id: person.child_1
     from: home
     to: null
     for:
@@ -77,7 +77,7 @@
   - condition: not
     conditions:
     - condition: state
-      entity_id: person.xander
+      entity_id: person.child_1
       state: home
   - condition: not
     conditions:
@@ -100,7 +100,7 @@
   - action: notify.mobile_app_dads_phone
     data:
       title: Garage door
-      message: Xander left with the garage open, so it is closing now.
+      message: Child 1 left with the garage open, so it is closing now.
   mode: single
 - id: garage_check_school_mornings
   alias: Garage check 6:50 AM (school days)
