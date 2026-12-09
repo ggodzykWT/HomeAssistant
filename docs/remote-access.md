@@ -42,6 +42,25 @@ The app uses the local address at home and the Cloud address elsewhere.
 4. Check workplace rules about personal apps and remote access on work
    devices. Log out if others use the computer.
 
+## Lessons from setting up the family phones (Dec 2026)
+
+- **Android (newer app):** the server screen shows *Home Assistant URL*,
+  *Home Network*, *Internal Connection URL* and *Use Home Assistant Cloud*. Turn
+  **Use Home Assistant Cloud** on; you don't need an external URL.
+- **App stuck on `http://192.168.68.104` when away:** the phone can't tell it
+  left home (no Wi-Fi name under Home Network, or no location permission). The
+  quick fix is to **clear the Internal URL** so the app always uses the Cloud.
+- **iPhone:** Settings → Companion App → Servers → Home → turn **Home Assistant
+  Cloud** on; Location **Always** + Precise; Background App Refresh on.
+- **Location not reporting at all:** in the app → Manage sensors → turn on
+  **Background location** and **Location zone**. Samsung: Battery →
+  *Unrestricted*, and add the app to *Never sleeping apps*.
+- **Bark Phone (managed Samsung):** permissions can look right while the app's
+  own location sensors are off. Enable them in the app, then check the Bark
+  parent app if it still doesn't report.
+- Give each family member **their own login**, linked to their person, so
+  phones attach to the right person automatically.
+
 ## Alternative: Tailscale (free)
 
 Install the **Tailscale** app in Home Assistant (Settings → Apps) and Tailscale

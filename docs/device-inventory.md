@@ -20,7 +20,9 @@ Common brand → integration mapping:
 - Philips Hue → **Philips Hue**
 - Kasa / Tapo → **TP-Link Smart Home**
 - Smart Life / Tuya / Gosund / Treatlife / many Amazon no-name → **Tuya** (or **LocalTuya** from HACS)
-- Govee → **Govee lights local** (turn on *LAN Control* in the Govee app first)
+- Govee → **Govee lights local** (turn on *LAN Control* in the Govee app first). No LAN Control on your models → **Govee Cloud Integration** (Marketplace, API key from Govee app → Profile → ⚙ → About Us → Apply for API Key)
+- Hubspace → **Hubspace-Homeassistant** (Marketplace → Add from link, `jdeath/Hubspace-Homeassistant`)
+- Aladdin / Genie garage → **Aladdin Connect** (built-in, sign in with Genie)
 - Wyze → **Wyze** (HACS)
 - Meross → **Meross LAN** (HACS)
 - Lutron Caséta → **Lutron Caséta**

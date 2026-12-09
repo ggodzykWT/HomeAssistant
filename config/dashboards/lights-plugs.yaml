@@ -1,0 +1,352 @@
+# Lights & Plugs dashboard — LIVE configuration exported 2026-12-09.
+# Sections: LIFX, Philips Hue, Govee lights, Govee plugs (per outlet), Hubspace.
+
+views:
+- title: Lights & Plugs
+  path: home
+  type: sections
+  max_columns: 4
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: LIFX
+      heading_style: title
+      icon: mdi:lightbulb
+    - type: tile
+      entity: light.outdoor_flood_lights_left_flood_light
+      features:
+      - type: light-brightness
+      features_position: bottom
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.outdoor_flood_lights_front_right
+      features:
+      - type: light-brightness
+      features_position: bottom
+      vertical: false
+      grid_options:
+        columns: 6
+  - type: grid
+    cards:
+    - type: heading
+      heading: Philips Hue
+      heading_style: title
+      icon: mdi:lightbulb-on
+    - type: tile
+      entity: light.basement_basement
+      name: Basement (all)
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.side_yard_side_yard
+      name: Side yard (all)
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.basement_basement_1
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.basement_basement_2
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.side_yard_side_light
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+  - type: grid
+    cards:
+    - type: heading
+      heading: Govee lights
+      heading_style: title
+      icon: mdi:led-strip-variant
+    - type: tile
+      entity: light.basement_led
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.cool_lights
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.smart_led_bulb
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_1
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_2
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_3
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_4
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_5
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_6
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_7
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_8
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_9
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: light.bulb_10
+      features:
+      - type: light-brightness
+      features_position: bottom
+      grid_options:
+        columns: 6
+  - type: grid
+    column_span: 2
+    cards:
+    - type: heading
+      heading: Govee plugs
+      heading_style: title
+      icon: mdi:power-socket-us
+    - type: tile
+      entity: switch.plug_1_outlet_1
+      name: 'Plug #1 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_1_outlet_2
+      name: 'Plug #1 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_2_outlet_1
+      name: 'Plug #2 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_2_outlet_2
+      name: 'Plug #2 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_3_outlet_1
+      name: 'Plug #3 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_3_outlet_2
+      name: 'Plug #3 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_4_outlet_1
+      name: 'Plug #4 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_4_outlet_2
+      name: 'Plug #4 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_5_outlet_1
+      name: 'Plug #5 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_5_outlet_2
+      name: 'Plug #5 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_6_outlet_1
+      name: 'Plug #6 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_6_outlet_2
+      name: 'Plug #6 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_7_outlet_1
+      name: 'Plug #7 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_7_outlet_2
+      name: 'Plug #7 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_8_family_room_outlet_1
+      name: 'Family Rm #8 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_8_family_room_outlet_2
+      name: 'Family Rm #8 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_9_fireplace_outlet_1
+      name: 'Fireplace #9 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_9_fireplace_outlet_2
+      name: 'Fireplace #9 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_10_outlet_1
+      name: 'Plug #10 · 1'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+    - type: tile
+      entity: switch.plug_10_outlet_2
+      name: 'Plug #10 · 2'
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 3
+  - type: grid
+    cards:
+    - type: heading
+      heading: Hubspace
+      heading_style: title
+      icon: mdi:power-plug
+    - type: tile
+      entity: switch.front_yard_switch
+      name: Front yard plug
+      icon: mdi:power-socket-us
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 6

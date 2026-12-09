@@ -1,169 +1,1049 @@
-# Family Hub dashboard — paste into Settings -> Dashboards -> Family Hub ->
-# edit -> ⋮ -> Raw configuration editor.
+# Family Hub dashboard — LIVE configuration exported from Home Assistant 2026.12.1 on 2026-12-09.
+# Paste into Settings -> Dashboards -> Family Hub -> edit -> ⋮ -> Raw configuration editor.
 #
-# Requires these HACS frontend cards: Week Planner Card, Advanced Camera Card,
-# kiosk-mode, Wallpanel. Replace the example entity IDs with your own.
+# Requires (Settings -> Marketplace): Week Planner Card, card-mod.
+# Sections view: weather + garage icon, Who's-home badges, shortcut buttons,
+# Christmas countdown, Next 3 Days calendar, Cameras, Grocery list, Jukebox,
+# Timers (add/remove named timers), Alarm. Month calendar is the /family-hub/calendar subview.
+# Seasonal look (Christmas theme + weather-driven animation) lives in card_mod styles.
 
-# kiosk-mode: hide header and sidebar for non-admin users (the display account).
-kiosk_mode:
-  non_admin_settings:
-    kiosk: true
-
-# Wallpanel: photo-frame screensaver after 5 minutes idle.
-# Put photos in /media/photos on the HA server (Media -> My media -> upload).
-wallpanel:
-  enabled: true
-  hide_toolbar: true
-  hide_sidebar: true
-  fullscreen: true
-  idle_time: 300
-  image_url: media-source://media_source/local/photos
-  display_time: 30
-  cards:
-    - type: clock
-    - type: weather-forecast
-      entity: weather.forecast_home
-      show_forecast: false
-
-title: Family Hub
 views:
-  - title: Home
-    path: home
-    icon: mdi:home
-    type: sections
-    max_columns: 3
-    sections:
-      # Column 1: time, weather, thermostat
-      - type: grid
-        cards:
-          - type: clock
-            clock_size: large
-          - type: weather-forecast
-            entity: weather.forecast_home
-            forecast_type: daily
-          - type: thermostat
-            entity: climate.hallway
-            features:
-              - type: climate-hvac-modes
-
-      # Column 2: the Cozi calendar
-      - type: grid
-        column_span: 1
-        cards:
-          - type: custom:week-planner-card
-            days: 7
-            startingDay: today
-            compact: true
-            hideWeekend: false
-            showLegend: true
-            combineSimilarEvents: true # shared events show once, with each person's color
-            # One Cozi feed per person, each with its own color, plus the
-            # whole-family feed in navy. combineSimilarEvents merges events that
-            # appear in several feeds into one, showing each color.
-            # Check entity IDs under Settings -> Entities (search "calendar").
-            calendars:
-              - entity: calendar.cozi_family
-                name: Family
-                color: "#1e3a8a" # navy
-              - entity: calendar.dad_s_calendar
-                name: Dad
-                color: "#ea580c" # orange
-              - entity: calendar.mom_s_calendar
-                name: Mom
-                color: "#0d9488" # teal
-              - entity: calendar.xander_s_calendar
-                name: Xander
-                color: "#2563eb" # blue
-              - entity: calendar.lucas_s_calendar
-                name: Lucas
-                color: "#dc2626" # red
-              - entity: calendar.camille_s_calendar
-                name: Camille
-                color: "#9333ea" # purple
-              - entity: calendar.ace_s_calendar
-                name: Ace
-                color: "#16a34a" # green
-      # Column 3: music, quick controls, shopping list
-      - type: grid
-        cards:
-          - type: media-control
-            entity: media_player.kitchen # Music Assistant player (JBL via the Pi)
-          - type: tile
-            entity: media_player.kitchen
-            name: Kitchen volume
-            features:
-              - type: media-player-volume-slider
-          - type: tile
-            entity: light.kitchen
-            features:
-              - type: light-brightness
-          - type: tile
-            entity: light.living_room
-          - type: tile
-            entity: switch.living_room_lamp
-          - type: tile
-            entity: switch.coffee_maker
-          - type: button
-            name: Good night
-            icon: mdi:weather-night
-            tap_action:
-              action: perform-action
-              perform_action: script.hub_good_night
-              confirmation:
-                text: Turn everything off for the night?
-          - type: todo-list
-            entity: todo.shopping_list
-
-  - title: Cameras
-    path: cameras
-    icon: mdi:cctv
-    type: panel
+- type: sections
+  sections:
+  - type: grid
+    column_span: 4
     cards:
-      - type: custom:advanced-camera-card
-        cameras:
-          - camera_entity: camera.aarlo_front_door
-          - camera_entity: camera.aarlo_backyard
-          - camera_entity: camera.aarlo_driveway
-        live:
-          preload: false # don't keep Arlo streams open (saves battery)
-        view:
-          default: live
+    - type: weather-forecast
+      entity: weather.home
+      show_current: true
+      show_forecast: false
+      grid_options:
+        columns: full
+        rows: auto
+      card_mod:
+        style: |-
+          ha-card { position: relative !important; z-index: 5; width: fit-content !important; height: 40px !important; margin: -58px 4px -36px auto !important; background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+          .content { padding: 0 !important; gap: 8px; align-items: center; }
+          .icon-image { min-width: 0 !important; width: 36px !important; height: 36px !important; flex: 0 0 36px !important; margin: 0 !important; }
+          .icon-image svg, .icon-image > * { width: 36px !important; height: 36px !important; }
+          .info { gap: 10px; align-items: center; flex-direction: row !important; }
+          .name-state .name, .attribute { display: none !important; }
+          .name-state .state { color: #ffd166 !important; font-size: 15px !important; }
+          .temp { color: #ffd166 !important; font-size: 22px !important; line-height: 1 !important; }
+          .temp span { font-size: 14px !important; }
+      name: Home
+    - type: button
+      entity: cover.garage_garage_door
+      show_name: false
+      show_state: false
+      show_icon: true
+      icon_height: 34px
+      tap_action:
+        action: more-info
+      hold_action:
+        action: none
+      double_tap_action:
+        action: none
+      grid_options:
+        columns: full
+        rows: auto
+      card_mod:
+        style: |-
+          ha-card { position: relative !important; z-index: 5; width: 46px !important; height: 46px !important; margin: -66px auto -44px 4px !important; padding: 0 !important; background: none !important; border: none !important; box-shadow: none !important; }
+          ha-state-icon { --mdc-icon-size: 34px !important; width: 34px !important; height: 34px !important; color: {% if is_state(config.entity, 'closed') %}#e63946{% else %}#2ecc71{% endif %} !important; filter: drop-shadow(0 0 6px {% if is_state(config.entity, 'closed') %}rgba(230,57,70,0.8){% else %}rgba(46,204,113,0.8){% endif %}); }
+    - type: horizontal-stack
+      grid_options:
+        columns: full
+      cards:
+      - type: button
+        name: Music
+        icon: mdi:music
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /d5369777_music_assistant
+        card_mod:
+          style: |-
+            ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 8px rgba(212,175,55,0.45) !important; color: #fff !important; }
+            ha-state-icon { color: #ffffff !important; }
+      - type: button
+        name: Lights & Plugs
+        icon: mdi:lightbulb-group
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /lights-plugs/home
+        card_mod:
+          style: |-
+            ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 8px rgba(212,175,55,0.45) !important; color: #fff !important; }
+            ha-state-icon { color: #ffffff !important; }
+      - type: button
+        name: Lists
+        icon: mdi:format-list-checks
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /todo
+        card_mod:
+          style: |-
+            ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 8px rgba(212,175,55,0.45) !important; color: #fff !important; }
+            ha-state-icon { color: #ffffff !important; }
+      - type: button
+        name: Calendar
+        icon: mdi:calendar-month
+        show_state: false
+        tap_action:
+          action: navigate
+          navigation_path: /family-hub/calendar
+        card_mod:
+          style: |-
+            ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 8px rgba(212,175,55,0.45) !important; color: #fff !important; }
+            ha-state-icon { color: #ffffff !important; }
+      - type: button
+        name: Browser
+        icon: mdi:web
+        show_state: false
+        tap_action:
+          action: url
+          url_path: https://www.google.com
+        card_mod:
+          style: |-
+            ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 8px rgba(212,175,55,0.45) !important; color: #fff !important; }
+            ha-state-icon { color: #ffffff !important; }
+      - type: button
+        name: Talk
+        icon: mdi:microphone
+        show_state: false
+        tap_action:
+          action: assist
+          start_listening: true
+        card_mod:
+          style: |-
+            ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 8px rgba(212,175,55,0.45) !important; color: #fff !important; }
+            ha-state-icon { color: #ffffff !important; }
+      card_mod:
+        style: '#root { justify-content: center !important; gap: 12px !important; } #root > hui-card, #root > hui-card > * { flex: 0 0 110px !important; max-width: 110px !important; width: 110px !important; }'
+    - type: markdown
+      text_only: true
+      grid_options:
+        columns: full
+      content: '{% set d = (strptime(now().year ~ ''-12-25'', ''%Y-%m-%d'').date() - now().date()).days %}<center><h2>🎄 {% if d > 0 %}{{ d }} day{{ ''s'' if d != 1 }} until Christmas{% elif d == 0 %}Merry Christmas!{% else %}Happy Holidays!{% endif %} 🎅</h2></center>'
+      card_mod:
+        style:
+          .: |-
+            ha-card { overflow: visible !important; }
+            ha-card::before, ha-card::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+            {% set w = states('weather.home') %}
+            {% if w in ['rainy','pouring','lightning-rainy','snowy-rainy'] %}
+            ha-card::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke='%23cfe3ff' stroke-width='1.2' stroke-linecap='round' stroke-opacity='0.8'%3E%3Cline x1='10' y1='5' x2='6' y2='22'/%3E%3Cline x1='50' y1='40' x2='46' y2='57'/%3E%3Cline x1='90' y1='15' x2='86' y2='32'/%3E%3Cline x1='30' y1='80' x2='26' y2='97'/%3E%3Cline x1='75' y1='90' x2='71' y2='107'/%3E%3Cline x1='110' y1='60' x2='106' y2='77'/%3E%3C/g%3E%3C/svg%3E"); background-size: {{ '90px 90px' if w == 'pouring' else '120px 120px' }}; opacity: {{ 0.7 if w == 'pouring' else 0.5 }}; animation: wxRain {{ '0.35s' if w == 'pouring' else '0.6s' }} linear infinite; }
+            {% endif %}
+            {% if w in ['snowy','snowy-rainy','hail'] %}
+            ha-card::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='white'%3E%3Ccircle cx='20' cy='30' r='2'/%3E%3Ccircle cx='90' cy='10' r='1.5'/%3E%3Ccircle cx='150' cy='60' r='2.2'/%3E%3Ccircle cx='50' cy='110' r='1.6'/%3E%3Ccircle cx='120' cy='140' r='2'/%3E%3Ccircle cx='170' cy='170' r='1.3'/%3E%3C/g%3E%3C/svg%3E"); background-size: 180px 180px; opacity: 0.6; animation: wxSnow 12s linear infinite; }
+            {% endif %}
+            {% if w in ['lightning','lightning-rainy'] %}
+            ha-card::after { background: rgba(255,255,255,0.9); opacity: 0; animation: wxFlash 9s linear infinite; }
+            {% endif %}
+            {% if w in ['cloudy','partlycloudy','fog','windy','windy-variant'] %}
+            ha-card::before { inset: -10% -50% auto -50%; height: 45vh; background: radial-gradient(ellipse 14% 40% at 20% 50%, rgba(220,225,235,{{ 0.22 if w == 'cloudy' else 0.14 }}), transparent 70%), radial-gradient(ellipse 18% 45% at 55% 40%, rgba(220,225,235,{{ 0.2 if w == 'cloudy' else 0.1 }}), transparent 70%), radial-gradient(ellipse 12% 35% at 85% 55%, rgba(220,225,235,{{ 0.18 if w == 'cloudy' else 0.12 }}), transparent 70%); filter: blur(6px); animation: wxClouds {{ '40s' if w in ['windy','windy-variant'] else '90s' }} linear infinite; }
+            {% endif %}
+            {% if w == 'fog' %}
+            ha-card::after { background: linear-gradient(180deg, transparent 0%, rgba(210,215,225,0.16) 40%, rgba(210,215,225,0.22) 70%, transparent 100%); animation: wxFog 14s ease-in-out infinite; }
+            {% endif %}
+            {% if w == 'sunny' or w == 'partlycloudy' %}
+            ha-card::after { inset: -18vh -14vh auto auto; width: 70vh; height: 70vh; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,120,0.55) 0%, rgba(255,200,80,0.28) 28%, rgba(255,180,60,0.10) 50%, transparent 68%); animation: wxSun 6s ease-in-out infinite; }
+            {% endif %}
+            {% if w == 'clear-night' %}
+            ha-card::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23fff6d5'%3E%3Ccircle cx='30' cy='40' r='1.4'/%3E%3Ccircle cx='160' cy='20' r='1'/%3E%3Ccircle cx='100' cy='120' r='1.6'/%3E%3Ccircle cx='200' cy='170' r='1.1'/%3E%3Ccircle cx='60' cy='190' r='1.2'/%3E%3C/g%3E%3C/svg%3E"); background-size: 220px 220px; animation: wxTwinkle 4s ease-in-out infinite; }
+            {% endif %}
+            @keyframes wxRain { from { background-position: 0 0; } to { background-position: -20px 120px; } }
+            @keyframes wxSnow { from { background-position: 0 0; } to { background-position: 30px 180px; } }
+            @keyframes wxFlash { 0%, 91%, 93.5%, 95%, 100% { opacity: 0; } 92%, 94.5% { opacity: 0.55; } }
+            @keyframes wxClouds { from { transform: translateX(-15%); } to { transform: translateX(15%); } }
+            @keyframes wxFog { 0%, 100% { opacity: 0.6; transform: translateX(-3%); } 50% { opacity: 1; transform: translateX(3%); } }
+            @keyframes wxSun { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+            @keyframes wxTwinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
+          ha-markdown $: 'h2 { color: #ffd166 !important; text-shadow: 0 0 8px rgba(255,60,60,0.85), 0 0 16px rgba(40,200,90,0.5); font-family: Georgia, serif; letter-spacing: 1px; margin: 4px 0 !important; font-size: 1.8em; }'
+  - type: grid
+    cards:
+    - type: heading
+      heading: Next 3 Days
+      heading_style: title
+      card_mod:
+        style: '.title p, .title { color: #ffd166 !important; }'
+    - type: custom:week-planner-card
+      days: 3
+      startingDay: today
+      compact: false
+      showLegend: true
+      combineSimilarEvents: true
+      calendars:
+      - entity: calendar.cozi_family
+        name: Family
+        color: '#1e3a8a'
+      - entity: calendar.dad_s_calendar
+        name: Dad
+        color: '#ea580c'
+      - entity: calendar.mom_s_calendar
+        name: Mom
+        color: '#0d9488'
+      - entity: calendar.xander_s_calendar
+        name: Xander
+        color: '#2563eb'
+      - entity: calendar.lucas_s_calendar
+        name: Lucas
+        color: '#dc2626'
+      - entity: calendar.camille_s_calendar
+        name: Camille
+        color: '#9333ea'
+      - entity: calendar.ace_s_calendar
+        name: Ace
+        color: '#16a34a'
+      hideWeekend: false
+      grid_options:
+        columns: full
+      columns:
+        extraLarge: 3
+        large: 3
+        medium: 3
+        small: 3
+      card_mod:
+        style: |-
+          ha-card { --days-spacing: 0px; --wp-grid: rgba(255,255,255,0.22); }
+          .container { gap: 0 !important; border-left: 1px solid var(--wp-grid); border-top: 1px solid var(--wp-grid); }
+          .header { flex: 0 0 100% !important; padding-bottom: 8px; }
+          .day { box-sizing: border-box; flex: 0 0 calc(100% / 3) !important; width: calc(100% / 3) !important; margin: 0 !important; border-right: 1px solid var(--wp-grid); border-bottom: 1px solid var(--wp-grid); padding: 8px; }
+          .event { border-left: none !important; flex-wrap: wrap !important; align-items: center; padding: 6px 8px !important; border-radius: 6px !important; }
+          .event::before { content: ''; flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--border-color); margin-right: 4px; order: 0; }
+          .event .additionalColor { flex: 0 0 10px !important; width: 10px !important; height: 10px !important; min-height: 0 !important; border-radius: 50%; margin: 0 4px 0 0 !important; order: 1; background: var(--event-additional-color); }
+          .event .inner { flex: 0 0 100% !important; order: 2; padding: 4px 0 0 !important; }
+          .day.past { opacity: 0.4; filter: grayscale(1); }
+          .day.today { background: rgba(var(--rgb-primary-color), 0.15); box-shadow: inset 0 0 0 2px var(--primary-color); }
+          .day.today .date { font-weight: 600; }
+          /* xmas */
+          ha-card { border: 2px solid #b3121b !important; box-shadow: inset 0 0 0 2px #d4af37, 0 0 14px rgba(179,18,27,0.55) !important; background: rgba(8,28,16,0.88) !important; }
+          .day.today { background: rgba(179,18,27,0.25) !important; box-shadow: inset 0 0 0 2px #e63946 !important; }
+          /* event states */
+          .day.today .event { font-weight: 400 !important; }
+          .event.past { opacity: 0.4; filter: grayscale(0.6); }
+          .event.ongoing:not(.fullday) { font-weight: 700 !important; opacity: 1; box-shadow: inset 0 0 0 2px #ffd166, 0 0 8px rgba(255,209,102,0.45); }
+          .event.ongoing:not(.fullday) .time::before { content: 'NOW · '; color: #ffd166; }
+      timeFormat: h:mm a
+    column_span: 4
+  - type: grid
+    cards:
+    - type: heading
+      heading: 🎄 Cameras
+      heading_style: title
+      card_mod:
+        style: '.title p, .title { color: #ffd166 !important; }'
+    - type: picture-entity
+      entity: camera.aarlo_back_yard
+      camera_view: auto
+      show_state: false
+      grid_options:
+        columns: 6
+      card_mod:
+        style: 'ha-card { border: 3px solid #d4af37 !important; border-radius: 14px !important; box-shadow: 0 0 0 3px #e63946, 0 0 14px #e63946aa !important; overflow: hidden; } .footer { background: linear-gradient(90deg, rgba(139,20,20,0.85), rgba(20,90,45,0.85)) !important; color: #ffd166 !important; font-weight: 600; }'
+    - type: picture-entity
+      entity: camera.aarlo_front_yard
+      camera_view: auto
+      show_state: false
+      grid_options:
+        columns: 6
+      card_mod:
+        style: 'ha-card { border: 3px solid #d4af37 !important; border-radius: 14px !important; box-shadow: 0 0 0 3px #2a9d55, 0 0 14px #2a9d55aa !important; overflow: hidden; } .footer { background: linear-gradient(90deg, rgba(139,20,20,0.85), rgba(20,90,45,0.85)) !important; color: #ffd166 !important; font-weight: 600; }'
+    - type: picture-entity
+      entity: camera.aarlo_doorbell
+      camera_view: auto
+      show_state: false
+      grid_options:
+        columns: 6
+      card_mod:
+        style: 'ha-card { border: 3px solid #d4af37 !important; border-radius: 14px !important; box-shadow: 0 0 0 3px #e63946, 0 0 14px #e63946aa !important; overflow: hidden; } .footer { background: linear-gradient(90deg, rgba(139,20,20,0.85), rgba(20,90,45,0.85)) !important; color: #ffd166 !important; font-weight: 600; }'
+    - type: picture-entity
+      entity: camera.aarlo_ace_camera
+      camera_view: auto
+      show_state: false
+      grid_options:
+        columns: 6
+      card_mod:
+        style: 'ha-card { border: 3px solid #d4af37 !important; border-radius: 14px !important; box-shadow: 0 0 0 3px #2a9d55, 0 0 14px #2a9d55aa !important; overflow: hidden; } .footer { background: linear-gradient(90deg, rgba(139,20,20,0.85), rgba(20,90,45,0.85)) !important; color: #ffd166 !important; font-weight: 600; }'
+  - type: grid
+    cards:
+    - type: heading
+      heading: 🎁 Lists
+      heading_style: title
+      badges: []
+      card_mod:
+        style: '.title p, .title { color: #ffd166 !important; }'
+    - type: todo-list
+      entity: todo.grocery_list
+      title: Grocery list
+      card_mod:
+        style:
+          .: |-
+            ha-card {
+              position: relative; overflow: hidden;
+              border-radius: 4px 4px 10px 10px !important; border: none !important;
+              padding-top: 34px !important;
+              background:
+                linear-gradient(90deg, transparent 46px, rgba(220,60,60,0.65) 46px 48px, transparent 48px),
+                repeating-linear-gradient(180deg, transparent 0 31px, rgba(80,130,200,0.45) 31px 32px),
+                #fdf6c3 !important;
+              background-position: 0 0, 0 12px, 0 0 !important;
+              box-shadow: 0 6px 14px rgba(0,0,0,0.5), 2px 2px 0 #e8dfa0, 4px 4px 0 #d9cf8c !important;
+              color: #2b2b2b !important;
+              --primary-text-color: #2b2b2b; --secondary-text-color: #555; --divider-color: transparent;
+              --mdc-checkbox-unchecked-color: #8a7f50; --mdc-checkbox-checked-color: #c0392b; --mdc-theme-secondary: #c0392b;
+              --mdc-text-field-fill-color: transparent; --mdc-text-field-ink-color: #2b2b2b; --mdc-text-field-label-ink-color: #6b6340; --mdc-text-field-idle-line-color: #6b6340; --mdc-theme-primary: #c0392b;
+              font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+            }
+            ha-card::before {
+              content: ''; position: absolute; top: 0; left: 0; right: 0; height: 24px;
+              background: linear-gradient(180deg, #b23a2e, #8e2b22);
+              box-shadow: 0 2px 3px rgba(0,0,0,0.35);
+            }
+            ha-card::after {
+              content: ''; position: absolute; top: 6px; left: 0; right: 0; height: 12px;
+              background: radial-gradient(circle, #2a2a2a 0 4px, transparent 4.5px) 0 0 / 28px 12px repeat-x;
+            }
+            .card-header, h1.card-header { color: #2b2b2b !important; font-family: inherit !important; padding-left: 58px !important; font-size: 26px !important; }
+            .addRow { margin-left: 44px; }
+            ha-check-list-item, .item { padding-left: 44px !important; font-family: inherit; font-size: 17px; }
+            .empty { color: #6b6340 !important; padding-left: 58px !important; font-family: inherit; }
 
-  - title: Music
-    path: music
-    icon: mdi:music
-    type: sections
-    max_columns: 2
-    sections:
-      - type: grid
-        cards:
-          - type: media-control
-            entity: media_player.kitchen
-          - type: tile
-            entity: media_player.kitchen
-            features:
-              - type: media-player-volume-slider
-      # For browsing/search, use the Music Assistant panel in the HA sidebar
-      # (the display user can be given access to it).
+            ha-check-list-item, ha-check-list-item *, .column, .summary, .header, .header * { color: #2b2b2b !important; --mdc-theme-text-primary-on-background: #2b2b2b; --mdc-theme-text-secondary-on-background: #5a5230; }
+            ha-check-list-item { font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive !important; }
+            ha-icon-button { color: #6b6340 !important; }
+            .addButton { color: #c0392b !important; }
+          ha-input $ wa-input $: '.text-field { background: transparent !important; border: none !important; border-bottom: 2px dashed #8a7f50 !important; border-radius: 0 !important; box-shadow: none !important; } input, .control { color: #2b2b2b !important; font-family: ''Segoe Print'', ''Bradley Hand'', ''Comic Sans MS'', cursive !important; font-size: 17px !important; } input::placeholder { color: #8a7f50 !important; }'
+    - type: button
+      name: All lists / New list
+      icon: mdi:playlist-plus
+      show_state: false
+      tap_action:
+        action: navigate
+        navigation_path: /todo
+      grid_options:
+        columns: 12
+        rows: 1
+      card_mod:
+        style: |-
+          ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 8px rgba(212,175,55,0.45) !important; color: #fff !important; border-radius: 14px !important; }
+          ha-state-icon { color: #ffffff !important; }
+  - type: grid
+    cards:
+    - type: heading
+      heading: Music
+      heading_style: title
+      card_mod:
+        style: '.title p, .title { color: #ffd166 !important; }'
+    - type: media-control
+      entity: media_player.kitchen
+      card_mod:
+        style: |2
 
-  - title: Rooms
-    path: rooms
-    icon: mdi:floor-plan
-    type: sections
-    max_columns: 3
-    sections:
-      - type: grid
-        cards:
-          - type: area
-            area: kitchen
-            display_type: compact
-      - type: grid
-        cards:
-          - type: area
-            area: living_room
-            display_type: compact
-      - type: grid
-        cards:
-          - type: area
-            area: bedroom
-            display_type: compact
+          ha-card {
+            position: relative; overflow: hidden;
+            border-radius: 14px !important;
+            border: 7px solid transparent !important;
+            background: linear-gradient(180deg, #3b1a0a, #1e0c04) padding-box, repeating-linear-gradient(135deg, #e63946 0 18px, #f5f5f5 18px 30px, #2a9d55 30px 48px, #f5f5f5 48px 60px) border-box !important;
+            box-shadow: 0 0 14px rgba(230,57,70,0.75), 0 0 36px rgba(42,157,85,0.5), inset 0 0 0 3px #d4a94e !important;
+            padding: 78px 16px 58px !important;
+            min-height: 260px;
+          }
+          ha-card::before {
+            content: '\266B  JUKEBOX  \266B'; position: absolute; top: 26px; left: 0; right: 0; text-align: center; z-index: 2;
+            font-family: 'Brush Script MT', 'Lobster', cursive; font-size: 30px; letter-spacing: 2px;
+            color: #ffd60a; text-shadow: 0 0 6px #ff9500, 0 0 14px #ff2d55;
+          }
+          ha-card::after {
+            content: ''; position: absolute; left: 16px; right: 16px; bottom: 12px; height: 34px; border-radius: 8px; z-index: 2;
+            background: repeating-linear-gradient(90deg, #d4a94e 0 3px, #2a1206 3px 9px);
+            box-shadow: inset 0 0 8px #000, 0 0 8px rgba(255,214,10,0.4);
+          }
+          .background { top: 78px !important; left: 16px !important; right: 16px !important; bottom: 58px !important; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 3px #d4a94e, 0 0 12px rgba(255,214,10,0.5); }
+          .background { width: auto !important; height: auto !important; }
+          .player { border-radius: 14px; width: auto !important; box-sizing: border-box; position: relative; z-index: 1; }
+          ha-card { box-sizing: border-box !important; }
+    - type: tile
+      entity: media_player.kitchen
+      name: Volume
+      features:
+      - type: media-player-volume-buttons
+      - type: media-player-volume-slider
+      color: amber
+      grid_options:
+        columns: 12
+        rows: auto
+      card_mod:
+        style:
+          .: |-
+            ha-card { border-radius: 28px !important; border: 3px solid #d4a94e !important; background: linear-gradient(180deg, #3b1a0a, #1e0c04) !important; box-shadow: 0 0 10px rgba(255,149,0,0.55) !important; }
+            ha-tile-icon, ha-tile-info { display: none !important; }
+            hui-card-features { flex: 1 1 100% !important; width: 100% !important; }
+            ha-card { height: auto !important; }
+          hui-card-features $: |-
+            hui-card-feature { grid-area: 1 / 1 / 2 / 2 !important; }
+            hui-card-feature:first-of-type { z-index: 2; pointer-events: none; }
+          ? hui-card-features $ hui-card-feature:first-of-type $ hui-media-player-volume-buttons-card-feature $ ha-control-number-buttons $
+          : |-
+            .container { background: transparent !important; justify-content: space-between !important; }
+            .value { visibility: hidden !important; }
+            .button { pointer-events: auto; flex: 0 0 auto !important; width: 36px !important; height: 36px !important; margin: auto 3px !important; border-radius: 50% !important; background: radial-gradient(circle at 35% 30%, #6a3214, #1e0c04) !important; border: 2px solid #d4a94e !important; color: #ffd60a !important; box-shadow: 0 0 6px rgba(255,149,0,0.7); }
+          ha-tile-container $: '.row { display: none !important; } .container { padding: 10px !important; height: auto !important; min-height: 0 !important; }'
+      features_position: bottom
+  - type: grid
+    cards:
+    - type: heading
+      heading: ⏲️ Timers
+      heading_style: title
+      card_mod:
+        style: '.title p, .title { color: #ffd166 !important; }'
+      badges:
+      - type: entity
+        entity: script.add_timer
+        show_state: true
+        state_content: name
+        show_icon: true
+        icon: mdi:timer-plus-outline
+        color: amber
+        tap_action:
+          action: perform-action
+          perform_action: script.add_timer
+    - type: tile
+      entity: timer.kitchen_timer
+      name: Kitchen Timer
+      grid_options:
+        columns: 12
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: rgba(8,28,16,0.9) !important; border: 2px solid #d4af37 !important; box-shadow: inset 0 0 0 2px #b3121b !important; }'
+      vertical: false
+    - type: button
+      name: 5 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.kitchen_timer
+        data:
+          duration: 00:05:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+      show_icon: true
+    - type: button
+      name: 10 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.kitchen_timer
+        data:
+          duration: 00:10:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+      show_icon: true
+    - type: button
+      name: 15 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.kitchen_timer
+        data:
+          duration: 00:15:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+      show_icon: true
+    - type: button
+      name: 30 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.kitchen_timer
+        data:
+          duration: 00:30:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+      show_icon: true
+    - type: button
+      name: Pause
+      icon: mdi:pause
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.pause
+        target:
+          entity_id: timer.kitchen_timer
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #1d6b3a, #0c3a1e) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+      show_icon: true
+    - type: button
+      name: Cancel
+      icon: mdi:stop
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.cancel
+        target:
+          entity_id: timer.kitchen_timer
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #1d6b3a, #0c3a1e) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+      show_icon: true
+    column_span: 3
+  - type: grid
+    column_span: 3
+    visibility:
+    - condition: state
+      entity: input_boolean.show_timer_2
+      state: 'on'
+    cards:
+    - type: entities
+      show_header_toggle: false
+      state_color: false
+      entities:
+      - entity: input_text.timer_2_name
+        name: Name
+        icon: mdi:pencil
+      - entity: timer.timer_2
+        name: Time left
+        icon: mdi:timer-outline
+      grid_options:
+        columns: 12
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: rgba(8,28,16,0.9) !important; border: 2px solid #d4af37 !important; box-shadow: inset 0 0 0 2px #b3121b !important; } #states { padding-top: 6px !important; padding-bottom: 6px !important; }'
+    - type: button
+      name: 5 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_2
+        data:
+          duration: 00:05:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: 10 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_2
+        data:
+          duration: 00:10:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: 15 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_2
+        data:
+          duration: 00:15:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: 30 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_2
+        data:
+          duration: 00:30:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: Cancel
+      icon: mdi:stop
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.cancel
+        target:
+          entity_id: timer.timer_2
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #1d6b3a, #0c3a1e) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: Remove
+      icon: mdi:close
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: script.remove_timer
+        data:
+          n: 2
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #4a4a4a, #222) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+  - type: grid
+    column_span: 3
+    visibility:
+    - condition: state
+      entity: input_boolean.show_timer_3
+      state: 'on'
+    cards:
+    - type: entities
+      show_header_toggle: false
+      state_color: false
+      entities:
+      - entity: input_text.timer_3_name
+        name: Name
+        icon: mdi:pencil
+      - entity: timer.timer_3
+        name: Time left
+        icon: mdi:timer-outline
+      grid_options:
+        columns: 12
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: rgba(8,28,16,0.9) !important; border: 2px solid #d4af37 !important; box-shadow: inset 0 0 0 2px #b3121b !important; } #states { padding-top: 6px !important; padding-bottom: 6px !important; }'
+    - type: button
+      name: 5 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_3
+        data:
+          duration: 00:05:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: 10 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_3
+        data:
+          duration: 00:10:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: 15 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_3
+        data:
+          duration: 00:15:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: 30 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_3
+        data:
+          duration: 00:30:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: Cancel
+      icon: mdi:stop
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.cancel
+        target:
+          entity_id: timer.timer_3
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #1d6b3a, #0c3a1e) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: Remove
+      icon: mdi:close
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: script.remove_timer
+        data:
+          n: 3
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #4a4a4a, #222) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+  - type: grid
+    column_span: 3
+    visibility:
+    - condition: state
+      entity: input_boolean.show_timer_4
+      state: 'on'
+    cards:
+    - type: entities
+      show_header_toggle: false
+      state_color: false
+      entities:
+      - entity: input_text.timer_4_name
+        name: Name
+        icon: mdi:pencil
+      - entity: timer.timer_4
+        name: Time left
+        icon: mdi:timer-outline
+      grid_options:
+        columns: 12
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: rgba(8,28,16,0.9) !important; border: 2px solid #d4af37 !important; box-shadow: inset 0 0 0 2px #b3121b !important; } #states { padding-top: 6px !important; padding-bottom: 6px !important; }'
+    - type: button
+      name: 5 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_4
+        data:
+          duration: 00:05:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: 10 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_4
+        data:
+          duration: 00:10:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: 15 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_4
+        data:
+          duration: 00:15:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: 30 min
+      icon: mdi:timer-play-outline
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.start
+        target:
+          entity_id: timer.timer_4
+        data:
+          duration: 00:30:00
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #8b1414, #420808) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: Cancel
+      icon: mdi:stop
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: timer.cancel
+        target:
+          entity_id: timer.timer_4
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #1d6b3a, #0c3a1e) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+    - type: button
+      name: Remove
+      icon: mdi:close
+      show_state: false
+      icon_height: 20px
+      tap_action:
+        action: perform-action
+        perform_action: script.remove_timer
+        data:
+          n: 4
+      grid_options:
+        columns: 4
+        rows: 2
+      card_mod:
+        style: 'ha-card { background: linear-gradient(160deg, #4a4a4a, #222) !important; border: 2px solid #d4af37 !important; box-shadow: 0 0 6px rgba(212,175,55,0.4) !important; color: #fff !important; } ha-state-icon { color: #fff !important; }'
+  - type: grid
+    column_span: 3
+    cards:
+    - type: heading
+      heading: ⏰ Alarm
+      heading_style: title
+      card_mod:
+        style: '.title p, .title { color: #ffd166 !important; }'
+    - type: tile
+      entity: input_boolean.alarm_on
+      name: Alarm
+      icon: mdi:alarm
+      color: amber
+      state_content:
+      - state
+      tap_action:
+        action: toggle
+      grid_options:
+        columns: 8
+        rows: 3
+      card_mod:
+        style: 'ha-card { background: rgba(8,28,16,0.9) !important; border: 2px solid #d4af37 !important; box-shadow: inset 0 0 0 2px #b3121b !important; } ha-tile-icon { --tile-icon-size: 48px; }'
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: input_datetime.alarm_time
+        name: Time
+      - entity: input_select.alarm_days
+        name: Days
+      grid_options:
+        columns: 14
+        rows: auto
+      card_mod:
+        style: 'ha-card { background: rgba(8,28,16,0.9) !important; border: 2px solid #d4af37 !important; box-shadow: inset 0 0 0 2px #b3121b !important; }'
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: input_text.alarm_message
+        name: Message
+        icon: mdi:message-text
+      grid_options:
+        columns: 14
+        rows: auto
+      card_mod:
+        style: 'ha-card { background: rgba(8,28,16,0.9) !important; border: 2px solid #d4af37 !important; box-shadow: inset 0 0 0 2px #b3121b !important; }'
+  badges:
+  - type: entity
+    entity: person.graeme
+    show_name: true
+    show_state: true
+    show_icon: true
+    state_content: state
+  - type: entity
+    entity: person.mom
+    show_name: true
+    show_state: true
+    show_icon: true
+    state_content: state
+  - type: entity
+    entity: person.xander
+    show_name: true
+    show_state: true
+    show_icon: true
+    state_content: state
+  - type: entity
+    entity: person.lucas
+    show_name: true
+    show_state: true
+    show_icon: true
+    state_content: state
+  - type: entity
+    entity: person.camille
+    show_name: true
+    show_state: true
+    show_icon: true
+    state_content: state
+  background: 'url("data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' width=''160'' height=''160''%3E%3Cg fill=''white'' fill-opacity=''0.35''%3E%3Ccircle cx=''12'' cy=''18'' r=''1.6''/%3E%3Ccircle cx=''70'' cy=''40'' r=''1.1''/%3E%3Ccircle cx=''130'' cy=''12'' r=''1.8''/%3E%3Ccircle cx=''40'' cy=''90'' r=''1.2''/%3E%3Ccircle cx=''100'' cy=''110'' r=''1.7''/%3E%3Ccircle cx=''150'' cy=''80'' r=''1''/%3E%3Ccircle cx=''20'' cy=''140'' r=''1.4''/%3E%3Ccircle cx=''85'' cy=''150'' r=''1''/%3E%3C/g%3E%3C/svg%3E") repeat, radial-gradient(ellipse at top, #0f3d22 0%, #0b2a18 45%, #120a0a 100%)'
+- title: Calendar
+  path: calendar
+  subview: true
+  back_path: /family-hub/0
+  type: sections
+  max_columns: 4
+  sections:
+  - type: grid
+    column_span: 4
+    cards:
+    - type: custom:week-planner-card
+      days: month
+      startingDay: month
+      compact: false
+      showLegend: true
+      combineSimilarEvents: true
+      calendars:
+      - entity: calendar.cozi_family
+        name: Family
+        color: '#1e3a8a'
+      - entity: calendar.dad_s_calendar
+        name: Dad
+        color: '#ea580c'
+      - entity: calendar.mom_s_calendar
+        name: Mom
+        color: '#0d9488'
+      - entity: calendar.xander_s_calendar
+        name: Xander
+        color: '#2563eb'
+      - entity: calendar.lucas_s_calendar
+        name: Lucas
+        color: '#dc2626'
+      - entity: calendar.camille_s_calendar
+        name: Camille
+        color: '#9333ea'
+      - entity: calendar.ace_s_calendar
+        name: Ace
+        color: '#16a34a'
+      hideWeekend: false
+      grid_options:
+        columns: full
+      columns:
+        extraLarge: 7
+        large: 7
+        medium: 7
+        small: 7
+      timeFormat: h:mm a
+      showNavigation: true
+      showWeekDayText: false
+      card_mod:
+        style: |-
+          ha-card { --days-spacing: 0px; --wp-grid: rgba(255,255,255,0.22); }
+          .container { gap: 0 !important; }
+          .header { flex: 0 0 100% !important; padding-bottom: 8px; }
+          .day { box-sizing: border-box; flex: 0 0 calc(100% / 7) !important; width: calc(100% / 7) !important; margin: 0 !important; border-right: 1px solid var(--wp-grid); border-bottom: 1px solid var(--wp-grid); padding: 8px; min-height: 120px; }
+          .day.sunday, .day.header + .day:not(.header) { border-left: 1px solid var(--wp-grid); }
+          .day.header { min-height: 0; border-top: 1px solid var(--wp-grid); background: rgba(255,255,255,0.06); text-align: center; padding: 8px; }
+          .day.header:nth-child(2) { border-left: 1px solid var(--wp-grid); }
+          .day.header .text { display: none !important; }
+          .day.header::before { font-weight: 600; letter-spacing: 0.05em; font-size: 0.85em; color: var(--primary-text-color); }
+          .day.header:nth-child(2)::before { content: 'SUNDAY'; }
+          .day.header:nth-child(3)::before { content: 'MONDAY'; }
+          .day.header:nth-child(4)::before { content: 'TUESDAY'; }
+          .day.header:nth-child(5)::before { content: 'WEDNESDAY'; }
+          .day.header:nth-child(6)::before { content: 'THURSDAY'; }
+          .day.header:nth-child(7)::before { content: 'FRIDAY'; }
+          .day.header:nth-child(8)::before { content: 'SATURDAY'; }
+          .day.header + .day.monday { margin-left: calc(100% * 1 / 7) !important; }
+          .day.header + .day.tuesday { margin-left: calc(100% * 2 / 7) !important; }
+          .day.header + .day.wednesday { margin-left: calc(100% * 3 / 7) !important; }
+          .day.header + .day.thursday { margin-left: calc(100% * 4 / 7) !important; }
+          .day.header + .day.friday { margin-left: calc(100% * 5 / 7) !important; }
+          .day.header + .day.saturday { margin-left: calc(100% * 6 / 7) !important; }
+          .event { border-left: none !important; flex-wrap: wrap !important; align-items: center; padding: 6px 8px !important; border-radius: 6px !important; }
+          .event::before { content: ''; flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--border-color); margin-right: 4px; order: 0; }
+          .event .additionalColor { flex: 0 0 10px !important; width: 10px !important; height: 10px !important; min-height: 0 !important; border-radius: 50%; margin: 0 4px 0 0 !important; order: 1; background: var(--event-additional-color); }
+          .event .inner { flex: 0 0 100% !important; order: 2; padding: 4px 0 0 !important; }
+          .day.past { opacity: 0.4; filter: grayscale(1); }
+          .day.today { background: rgba(var(--rgb-primary-color), 0.15); box-shadow: inset 0 0 0 2px var(--primary-color); }
+          .day.today .date { font-weight: 600; }
+          /* event states */
+          .day.today .event { font-weight: 400 !important; }
+          .event.past { opacity: 0.4; filter: grayscale(0.6); }
+          .event.ongoing:not(.fullday) { font-weight: 700 !important; opacity: 1; box-shadow: inset 0 0 0 2px #ffd166, 0 0 8px rgba(255,209,102,0.45); }
+          .event.ongoing:not(.fullday) .time::before { content: 'NOW · '; color: #ffd166; }

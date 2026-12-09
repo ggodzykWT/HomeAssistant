@@ -1,0 +1,223 @@
+# Family Hub automations — LIVE configuration exported 2026-12-09.
+# Created in the UI (Settings -> Automations & scenes). To restore one, open a new
+# automation -> ⋮ -> Edit in YAML and paste a single item (without the leading '- ').
+
+- id: '1796347570498'
+  alias: Kitchen speaker disconnected - pause music
+  description: Pauses the Kitchen player when the JBL drops off Bluetooth.
+  triggers:
+  - trigger: webhook
+    webhook_id: kitchen-speaker-disconnected
+    allowed_methods:
+    - POST
+    local_only: true
+  actions:
+  - action: media_player.media_pause
+    target:
+      entity_id: media_player.kitchen
+  mode: single
+- id: '1796348333070'
+  alias: Kitchen speaker reconnected - resume music
+  description: Resumes the Kitchen player if it was paused when the JBL returns.
+  triggers:
+  - trigger: webhook
+    webhook_id: kitchen-speaker-connected
+    allowed_methods:
+    - POST
+    local_only: true
+  conditions:
+  - condition: state
+    entity_id: media_player.kitchen
+    state: paused
+  actions:
+  - delay: 00:00:03
+  - action: media_player.media_play
+    target:
+      entity_id: media_player.kitchen
+  mode: single
+- id: refresh_family_calendars
+  alias: Refresh family calendars
+  description: Re-downloads the Cozi/family calendar feeds every 15 minutes so Family Hub shows changes quickly.
+  triggers:
+  - trigger: time_pattern
+    minutes: /15
+  - trigger: homeassistant
+    event: start
+  conditions: []
+  actions:
+  - action: homeassistant.update_entity
+    target:
+      entity_id:
+      - calendar.lucas_s_calendar
+      - calendar.camille_s_calendar
+      - calendar.dad_s_calendar
+      - calendar.mom_s_calendar
+      - calendar.xander_s_calendar
+      - calendar.ace_s_calendar
+      - calendar.cozi_calendar
+  mode: single
+- id: close_garage_when_dad_leaves
+  alias: Close garage when Xander leaves (school days)
+  description: 'Mon–Fri: when Xander has been away from Home for 2 minutes and the garage door is not closed, close it and notify Dad. Skips days when Cozi lists No school, a break, vacation, holiday, snow day or day off.'
+  triggers:
+  - trigger: state
+    entity_id: person.xander
+    from: home
+    to: null
+    for:
+      minutes: 2
+  conditions:
+  - condition: time
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: person.xander
+      state: home
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: cover.garage_garage_door
+      state: closed
+  actions:
+  - action: calendar.get_events
+    target:
+      entity_id: calendar.cozi_calendar
+    data:
+      start_date_time: '{{ today_at(''00:00'') }}'
+      end_date_time: '{{ today_at(''23:59'') }}'
+    response_variable: cozi
+  - condition: template
+    value_template: '{% set kw = [''no school'',''break'',''vacation'',''holiday'',''snow day'',''day off''] %}{% set ns = namespace(hit=false) %}{% for e in cozi[''calendar.cozi_calendar''].events %}{% for k in kw %}{% if k in (e.summary | lower) %}{% set ns.hit = true %}{% endif %}{% endfor %}{% endfor %}{{ not ns.hit }}'
+  - action: cover.close_cover
+    target:
+      entity_id: cover.garage_garage_door
+  - action: notify.mobile_app_dads_phone
+    data:
+      title: Garage door
+      message: Xander left with the garage open, so it is closing now.
+  mode: single
+- id: garage_check_school_mornings
+  alias: Garage check 6:50 AM (school days)
+  description: 'Mon–Fri at 6:50 AM: if the garage is open and Dad is home, notify Dad. If Dad is not home, close it and notify Dad. Skips days when Cozi lists No school, a break, vacation, holiday, snow day or day off.'
+  triggers:
+  - trigger: time
+    at: 07:00:00
+  conditions:
+  - condition: time
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+  - condition: not
+    conditions:
+    - condition: state
+      entity_id: cover.garage_garage_door
+      state: closed
+  actions:
+  - action: calendar.get_events
+    target:
+      entity_id: calendar.cozi_calendar
+    data:
+      start_date_time: '{{ today_at(''00:00'') }}'
+      end_date_time: '{{ today_at(''23:59'') }}'
+    response_variable: cozi
+  - condition: template
+    value_template: '{% set kw = [''no school'',''break'',''vacation'',''holiday'',''snow day'',''day off''] %}{% set ns = namespace(hit=false) %}{% for e in cozi[''calendar.cozi_calendar''].events %}{% for k in kw %}{% if k in (e.summary | lower) %}{% set ns.hit = true %}{% endif %}{% endfor %}{% endfor %}{{ not ns.hit }}'
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: person.graeme
+        state: home
+      sequence:
+      - action: notify.mobile_app_dads_phone
+        data:
+          title: Garage door
+          message: It is 6:50 AM and the garage door is still open.
+    default:
+    - action: cover.close_cover
+      target:
+        entity_id: cover.garage_garage_door
+    - action: notify.mobile_app_dads_phone
+      data:
+        title: Garage door
+        message: The garage was still open at 6:50 AM and nobody was home to check, so it is closing now.
+  mode: single
+- id: kitchen_timer_finished
+  alias: Kitchen timer finished - announce
+  description: When any Family Hub timer finishes, announce it on the Kitchen speaker.
+  triggers:
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.kitchen_timer
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.timer_2
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.timer_3
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.timer_4
+  conditions: []
+  actions:
+  - action: tts.speak
+    target:
+      entity_id: tts.home_assistant_cloud
+    data:
+      media_player_entity_id: media_player.kitchen
+      message: '{% set e = trigger.event.data.entity_id %}{% if e == ''timer.kitchen_timer'' %}The kitchen timer{% else %}{{ states(''input_text.'' ~ e.split(''.'')[1] ~ ''_name'') | default(''The timer'', true) }}{% endif %} is done.'
+  mode: queued
+- id: family_hub_alarm_clock
+  alias: Family Hub alarm clock
+  description: At the Alarm time (when Alarm on is on and today matches Alarm days), announce the alarm message on the Kitchen speaker and notify Dad. School days skips Cozi days off. Just once turns itself off after ringing.
+  triggers:
+  - trigger: time
+    at: input_datetime.alarm_time
+  conditions:
+  - condition: state
+    entity_id: input_boolean.alarm_on
+    state: 'on'
+  actions:
+  - action: calendar.get_events
+    target:
+      entity_id: calendar.cozi_calendar
+    data:
+      start_date_time: '{{ today_at(''00:00'') }}'
+      end_date_time: '{{ today_at(''23:59'') }}'
+    response_variable: cozi
+  - variables:
+      days: '{{ states(''input_select.alarm_days'') }}'
+      wd: '{{ now().weekday() }}'
+      dayoff: '{% set kw = [''no school'',''break'',''vacation'',''holiday'',''snow day'',''day off''] %}{% set ns = namespace(hit=false) %}{% for e in cozi[''calendar.cozi_calendar''].events %}{% for k in kw %}{% if k in (e.summary | lower) %}{% set ns.hit = true %}{% endif %}{% endfor %}{% endfor %}{{ ns.hit }}'
+  - condition: template
+    value_template: '{{ days in [''Every day'',''Just once''] or (days == ''Weekends'' and wd >= 5) or (days == ''School days'' and wd < 5 and not dayoff) }}'
+  - action: tts.speak
+    target:
+      entity_id: tts.home_assistant_cloud
+    data:
+      media_player_entity_id: media_player.kitchen
+      message: '{{ states(''input_text.alarm_message'') }}'
+  - action: notify.mobile_app_dads_phone
+    data:
+      title: ⏰ Alarm
+      message: '{{ states(''input_text.alarm_message'') }}'
+  - if:
+    - condition: template
+      value_template: '{{ days == ''Just once'' }}'
+    then:
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.alarm_on
+  mode: single

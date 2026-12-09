@@ -1,0 +1,83 @@
+# Family Hub helpers — created in the UI (Settings -> Devices & services -> Helpers).
+# Listed here in YAML form for reference / rebuilding. Exported 2026-12-09.
+
+input_boolean:
+  show_timer_2:
+    name: Show Timer 2
+    icon: mdi:eye
+  show_timer_3:
+    name: Show Timer 3
+    icon: mdi:eye
+  show_timer_4:
+    name: Show Timer 4
+    icon: mdi:eye
+  alarm_on:
+    name: Alarm on
+    icon: mdi:alarm-check
+input_text:
+  timer_2_name:
+    name: Timer 2 name
+    icon: mdi:rename
+    min: 0
+    max: 30
+    initial: Timer 2
+    mode: text
+  timer_3_name:
+    name: Timer 3 name
+    icon: mdi:rename
+    min: 0
+    max: 30
+    initial: Timer 3
+    mode: text
+  timer_4_name:
+    name: Timer 4 name
+    icon: mdi:rename
+    min: 0
+    max: 30
+    initial: Timer 4
+    mode: text
+  alarm_message:
+    name: Alarm message
+    icon: mdi:message-text
+    min: 0
+    max: 120
+    initial: Good morning! It is time to get up.
+    mode: text
+input_select:
+  alarm_days:
+    name: Alarm days
+    icon: mdi:calendar-week
+    options:
+    - Every day
+    - School days
+    - Weekends
+    - Just once
+    initial: School days
+input_datetime:
+  alarm_time:
+    name: Alarm time
+    has_date: false
+    has_time: true
+    icon: mdi:alarm
+    initial: 06:30:00
+timer:
+  kitchen_timer:
+    name: Kitchen Timer
+    icon: mdi:timer-outline
+    duration: 0:10:00
+    restore: true
+  timer_2:
+    name: Timer 2
+    icon: mdi:timer-outline
+    duration: 0:10:00
+    restore: true
+  timer_3:
+    name: Timer 3
+    icon: mdi:timer-outline
+    duration: 0:10:00
+    restore: true
+  timer_4:
+    name: Timer 4
+    icon: mdi:timer-outline
+    duration: 0:10:00
+    restore: true

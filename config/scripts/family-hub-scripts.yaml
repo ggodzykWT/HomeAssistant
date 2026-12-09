@@ -1,0 +1,58 @@
+# Family Hub scripts — LIVE configuration exported 2026-12-09.
+# add_timer shows the next hidden timer row; remove_timer cancels/hides/renames it.
+
+add_timer:
+  alias: Add timer
+  icon: mdi:timer-plus-outline
+  mode: single
+  sequence:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: input_boolean.show_timer_2
+        state: 'off'
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.show_timer_2
+    - conditions:
+      - condition: state
+        entity_id: input_boolean.show_timer_3
+        state: 'off'
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.show_timer_3
+    - conditions:
+      - condition: state
+        entity_id: input_boolean.show_timer_4
+        state: 'off'
+      sequence:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.show_timer_4
+remove_timer:
+  alias: Remove timer
+  icon: mdi:timer-remove-outline
+  mode: parallel
+  fields:
+    n:
+      name: Timer number
+      description: 2, 3 or 4
+      required: true
+      selector:
+        number:
+          min: 2
+          max: 4
+  sequence:
+  - action: timer.cancel
+    target:
+      entity_id: timer.timer_{{ n | int }}
+  - action: input_boolean.turn_off
+    target:
+      entity_id: input_boolean.show_timer_{{ n | int }}
+  - action: input_text.set_value
+    target:
+      entity_id: input_text.timer_{{ n | int }}_name
+    data:
+      value: Timer {{ n | int }}
